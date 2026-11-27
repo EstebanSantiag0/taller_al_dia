@@ -27,6 +27,7 @@ const fecha = (iso) => new Intl.DateTimeFormat('es-MX',
   { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Mexico_City' }).format(new Date(iso));
 const bici = (b) => [b.marca, b.tipo, b.color, `rodada ${b.rodada}`].join(' · ');
 const errorCaja = (texto) => h('div', { class: 'alerta-caja', role: 'alert' }, icono('error'), h('span', {}, texto));
+const logo = () => h('div', { class: 'logo', 'aria-hidden': 'true' }, h('img', { src: '/logo.png', alt: '' })); // RF-021
 
 let reloj;
 function avisar(texto) {
@@ -142,7 +143,7 @@ function verAcceso(mensaje) {
     history.replaceState(null, '', '#/');
     navegar();
   },
-  h('div', { class: 'cabeza' }, h('div', { class: 'logo', 'aria-hidden': 'true' }, 'T'),
+  h('div', { class: 'cabeza' }, logo(),
     h('h1', { id: 't-acceso' }, 'Taller al Día'), h('p', { class: 'tenue' }, 'Inicie sesión con su propia cuenta')),
   mensaje && errorCaja(mensaje),
   usuario.nodo, contrasena.nodo,
@@ -173,7 +174,7 @@ function pantalla(seccion, ...hijos) {
   const principal = h('main', { class: 'contenido', tabindex: '-1' }, ...hijos);
   raiz.replaceChildren(h('div', { class: 'marco' },
     h('header', { class: 'menu' },
-      h('div', { class: 'marca' }, h('div', { class: 'logo', 'aria-hidden': 'true' }, 'T'),
+      h('div', { class: 'marca' }, logo(),
         h('div', {}, h('strong', {}, 'Taller al Día'), h('small', { class: 'solo-pc' }, 'Taller de bicicletas'),
           h('small', { class: 'solo-celular' }, `Cuenta: ${yo.nombre}`))),
       enlaces.length > 0 && h('nav', { 'aria-label': 'Menú principal' }, enlaces.map(([href, texto, i, clave]) =>
@@ -353,7 +354,10 @@ function verNueva() {
   h('div', { class: 'acciones' }, h('a', { class: 'boton', href: '#/' }, 'Cancelar'),
     h('button', { type: 'submit', class: 'principal' }, 'Guardar como Recibida')));
 
-  pantalla('ordenes', titulo('Recibir una bicicleta', 'El sistema asigna el folio al guardar.'), form);
+  // En celular, flecha arriba para salir sin guardar (pedido del líder, 27 nov); en computadora basta «Cancelar».
+  pantalla('ordenes', h('div', { class: 'con-atras' },
+    h('a', { class: 'boton atras', href: '#/', 'aria-label': 'Cancelar y volver a Reparaciones' }, icono('arrow_back')),
+    titulo('Recibir una bicicleta', 'El sistema asigna el folio al guardar.')), form);
 }
 
 function verOrden(folio) {

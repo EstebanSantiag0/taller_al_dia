@@ -26,7 +26,8 @@ p { margin: 0; }
 .marco { display: grid; grid-template-columns: 17rem minmax(0, 1fr); min-height: 100vh; }
 .menu { background: var(--tarjeta); border-right: 1px solid var(--borde-claro); padding: 1rem; display: flex; flex-direction: column; gap: 1.25rem; position: sticky; top: 0; height: 100vh; }
 .marca { display: flex; align-items: center; gap: .75rem; }
-.logo { width: 2.75rem; height: 2.75rem; border-radius: 1rem; background: var(--primario-suave); color: var(--primario); display: grid; place-items: center; font: 600 1.5rem var(--serif); flex: none; }
+.logo { width: 2.75rem; height: 2.75rem; border-radius: 1rem; background: var(--primario-suave); display: grid; place-items: center; flex: none; }
+.logo img { width: 84%; height: 84%; object-fit: contain; }
 .marca strong { display: block; font: 600 1.15rem var(--serif); }
 .marca small { color: var(--texto-2); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
 .solo-celular { display: none; }
@@ -102,7 +103,15 @@ fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: colu
 .acceso { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1.25rem; }
 .acceso .tarjeta { width: 100%; max-width: 27rem; }
 .acceso .cabeza { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .4rem; }
-.acceso .logo { width: 4rem; height: 4rem; border-radius: 1.5rem; font-size: 2.25rem; }
+.acceso .logo { width: 4.5rem; height: 4.5rem; border-radius: 1.5rem; }
+
+/* Flecha para salir de un formulario: solo en celular */
+.boton.atras { display: none; }
+@media (max-width: 900px) {
+  .con-atras { display: flex; align-items: flex-start; gap: .75rem; }
+  .con-atras > .encabezado { flex: 1; min-width: 0; }
+  .boton.atras { display: inline-flex; width: 3rem; padding: 0; flex: none; }
+}
 
 /* Listas */
 .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }

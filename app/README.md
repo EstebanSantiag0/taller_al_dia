@@ -2,10 +2,13 @@
 
 Proceso principal **«recibir una bicicleta»** con cuentas por rol.
 
+**Publicada en** <https://taller-al-dia-1.onrender.com> (plan gratuito: la primera carga puede tardar cerca de un minuto).
+
 | Requisito | Qué hace |
 |---|---|
 | **RF-019** | Inicio de sesión; roles Recepción, Mecánico y Propietario; el propietario crea, desactiva y reactiva cuentas y cambia contraseñas. |
-| **RF-001** | Registra cliente, bicicleta, cómo llega y trabajo solicitado; crea la orden con folio en estado «Recibida»; si el teléfono ya existe, ofrece el cliente registrado. |
+| **RF-001** | Registra cliente, bicicleta, cómo llega y trabajo solicitado; crea la orden con folio en estado «Recibida»; si el teléfono ya existe, ofrece el cliente registrado. En celular, una flecha arriba sale del formulario sin guardar. |
+| **RF-021** | Logo provisional (bicicleta con llave) en el inicio de sesión, el encabezado, la pestaña del navegador y el acceso directo del celular. Estaba previsto para la Entrega 6; el líder lo adelantó el 27 nov. |
 
 **No incluye** (entregas posteriores): presupuestos, asignación, búsqueda (RF-007), pantallas del mecánico, inventario,
 cobro ni estadísticas. La lista de órdenes es sencilla, solo para consultar lo registrado.
@@ -80,8 +83,8 @@ El plan gratuito se duerme tras un rato sin visitas: **abra la página un par de
 Supabase gratuito pausa el proyecto tras una semana sin actividad; se reactiva desde su panel.
 
 > **Probado el 26 nov 2026 contra Supabase** (plan gratuito, Session pooler): `preparar-bd` creó las tablas con la
-> conexión cifrada y el certificado verificado, y el servicio respondió desde la computadora de desarrollo. La
-> publicación en Render **todavía no se ha probado**.
+> conexión cifrada y el certificado verificado. El mismo día se publicó en Render y se comprobó, sin iniciar sesión,
+> que responde, consulta la base y exige sesión.
 
 ## Seguridad
 

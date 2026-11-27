@@ -15,7 +15,9 @@ const ESTATICOS = new Map([
   ['/', ['text/html; charset=utf-8', archivo('index.html')]],
   ['/app.js', ['text/javascript; charset=utf-8', archivo('app.js')]],
   ['/estilos.css', ['text/css; charset=utf-8', archivo('estilos.css')]],
-  ['/icono.svg', ['image/svg+xml', archivo('icono.svg')]],
+  ['/manifest.webmanifest', ['application/manifest+json; charset=utf-8', archivo('manifest.webmanifest')]],
+  // Logo provisional (RF-021) e íconos de la pestaña y de la pantalla de inicio del celular.
+  ...['logo.png', 'icono-32.png', 'icono-192.png', 'icono-512.png'].map((n) => [`/${n}`, ['image/png', archivo(n)]]),
 ]);
 
 const CABECERAS = {

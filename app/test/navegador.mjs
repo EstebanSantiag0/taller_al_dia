@@ -161,6 +161,7 @@ await paso('N04', 'Sin teléfono: se marca el campo, se enfoca, se conservan los
   igual(await enfocado(), 'telefono');
   igual(await js("document.querySelector('[name=nombre]').value"), 'Juan Pérez');
   igual(await contar('orden'), 0);
+  igual(await js("document.querySelector('a.atras').offsetParent"), null); // la flecha es solo para celular
   await foto('pc-06-falta-telefono');
 });
 
@@ -272,13 +273,23 @@ await paso('N13', 'Celular: iniciar sesión sin desbordamiento y con controles d
   await foto('cel-01-iniciar-sesion');
 });
 
-await paso('N14', 'Celular: el propietario recibe una bicicleta de principio a fin', async () => {
+await paso('N14', 'Celular: el propietario recibe una bicicleta de principio a fin; la flecha de arriba sale sin guardar', async () => {
   await entrar('oscar');
   await ve('ORD-1001');
   await revisarCelular('órdenes');
   await foto('cel-02-ordenes');
   await pulsar('Recibir una bicicleta');
   await ve('El sistema asigna el folio al guardar.');
+  const flecha = "document.querySelector('a.atras')";
+  igual(await js(`${flecha}.offsetParent !== null && ${flecha}.getBoundingClientRect().top < 250`), true);
+  await llenar({ nombre: 'Se descarta' });
+  const antes = await contar('orden');
+  await js(`${flecha}.click()`);
+  await ve('Bicicletas recibidas en el taller.');
+  igual(await contar('orden'), antes);
+  await pulsar('Recibir una bicicleta');
+  await ve('El sistema asigna el folio al guardar.');
+  igual(await js("document.querySelector('[name=nombre]').value"), '');
   await pulsar('Guardar como Recibida');
   await ve('Revise los campos indicados.');
   await revisarCelular('formulario con errores');
@@ -316,8 +327,11 @@ await paso('N16', 'Pantalla angosta (360 px) sin desplazamiento horizontal', asy
   }
 });
 
-await paso('N17', 'Sin errores de la interfaz ni bloqueos de la política de contenido; iconos cargados', async () => {
+await paso('N17', 'Sin errores de la interfaz ni bloqueos de la política de contenido; iconos y logo cargados', async () => {
   igual(await js("document.fonts.check('24px \"Material Symbols Outlined\"')"), true);
+  igual(await js("[...document.querySelectorAll('.logo img')].map((i) => i.complete && i.naturalWidth > 0)"), [true]);
+  igual(await js("Promise.all(['/manifest.webmanifest', '/icono-32.png', '/icono-192.png', '/icono-512.png'].map((u) => fetch(u).then((r) => r.ok && r.headers.get('content-type'))))"),
+    ['application/manifest+json; charset=utf-8', 'image/png', 'image/png', 'image/png']);
   igual(fallosPagina, []);
 });
 
