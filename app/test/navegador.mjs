@@ -59,7 +59,8 @@ const hasta = async (expresion, que = expresion) => {
   for (let i = 0; i < 80; i++) { if (await js(expresion)) return; await esperar(100); }
   throw new Error(`No apareció: ${que}`);
 };
-const ve = (texto) => hasta(`document.body.innerText.includes(${JSON.stringify(texto)})`, texto);
+// Justo después de navegar la página puede no tener cuerpo todavía.
+const ve = (texto) => hasta(`!!document.body?.innerText.includes(${JSON.stringify(texto)})`, texto);
 const zona = "(document.querySelector('dialog[open]') || document)";
 const pulsar = async (texto) => {
   const donde = `[...${zona}.querySelectorAll('button, a')].find((e) => e.offsetParent !== null && e.textContent.includes(${JSON.stringify(texto)}))`;
