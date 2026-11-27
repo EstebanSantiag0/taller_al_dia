@@ -1,0 +1,21 @@
+{
+  "name": "taller-al-dia",
+  "version": "0.1.0",
+  "description": "Taller al Día, Entrega 1: cuentas por rol y recepción de bicicletas (RF-019 y RF-001).",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/servidor.js",
+    "local": "node --env-file=.env src/servidor.js",
+    "preparar-bd": "node --env-file=.env scripts/preparar-bd.js",
+    "propietario": "node --env-file=.env scripts/crear-propietario.js",
+    "test": "bash test/ejecutar.sh",
+    "prueba-navegador": "bash test/ejecutar.sh navegador"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}
