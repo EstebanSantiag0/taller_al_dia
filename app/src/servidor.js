@@ -35,17 +35,18 @@ const id = (texto) => Number(texto);
 // [método, ruta, roles permitidos (null = sin sesión), función]
 const RUTAS = [
   ['POST', /^\/api\/sesion$/, null, async (c) => {
-    const { usuario, token } = await usuarios.iniciarSesion(c.bd, c.cuerpo);
+    const { usuario, token } = await usuarios.iniciarSesion(c.bd, c.cuerpo, c.minutosNuevos);
     await sesiones.cerrar(c.bd, c.token); // una sola cuenta abierta por navegador
-    c.ponerCookie(token);
-    return { usuario };
+    c.ponerCookie(token, c.minutosNuevos);
+    return { usuario, minutosSinUso: c.minutosNuevos };
   }],
   ['DELETE', /^\/api\/sesion$/, null, async (c) => {
     await sesiones.cerrar(c.bd, c.token);
     c.ponerCookie(null);
     return {};
   }],
-  ['GET', /^\/api\/sesion$/, ['REC', 'MEC', 'PRO'], async (c) => ({ usuario: c.actor })],
+  // Cualquier solicitud con sesión renueva el plazo; la interfaz la usa para avisar que la persona sigue activa.
+  ['GET', /^\/api\/sesion$/, ['REC', 'MEC', 'PRO'], async (c) => ({ usuario: c.actor, minutosSinUso: c.minutos })],
 
   ['GET', /^\/api\/usuarios$/, PROPIETARIO, async (c) => ({ usuarios: await usuarios.listar(c.bd) })],
   ['POST', /^\/api\/usuarios$/, PROPIETARIO,
@@ -128,17 +129,20 @@ export function crearServidor(bd, { produccion = false } = {}) {
       if (metodo !== 'GET' && !mismoOrigen(peticion)) throw sinPermiso();
       const token = sesiones.leerToken(peticion);
       const contexto = {
-        bd, token, actor: null, cuerpo: undefined,
-        ponerCookie: (t) => { cabeceras['Set-Cookie'] = sesiones.cookie(t, { segura: produccion }); },
+        bd, token, actor: null, minutos: null, cuerpo: undefined,
+        minutosNuevos: sesiones.minutosPara(peticion), // plazo de una sesión que se abra con esta solicitud
+        ponerCookie: (t, minutos) => { cabeceras['Set-Cookie'] = sesiones.cookie(t, { segura: produccion, minutos }); },
       };
       // Orden de evaluación del SRS: sesión y permiso antes que los datos.
       if (roles) {
-        actor = contexto.actor = await sesiones.usuarioDe(bd, token);
-        if (!actor) {
+        const sesion = await sesiones.usuarioDe(bd, token);
+        if (!sesion) {
           if (token) contexto.ponerCookie(null);
           throw sinSesion();
         }
-        contexto.ponerCookie(token); // renueva el plazo de 7 días
+        actor = contexto.actor = sesion.usuario;
+        contexto.minutos = sesion.minutos;
+        contexto.ponerCookie(token, sesion.minutos); // renueva el plazo (15 minutos o 7 días)
         if (!roles.includes(actor.rol)) throw sinPermiso();
       }
       if (metodo === 'POST') contexto.cuerpo = await leerCuerpo(peticion);

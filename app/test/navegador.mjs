@@ -335,6 +335,44 @@ await paso('N17', 'Sin errores de la interfaz ni bloqueos de la política de con
   igual(fallosPagina, []);
 });
 
+await paso('N18', 'Modo oscuro del dispositivo: colores propios, logo blanco y el navegador no la oscurece por su cuenta', async () => {
+  await tamano(1366, 768);
+  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
+  await js("location.hash = '#/'");
+  await ve('ORD-1001');
+  const css = await js(`(() => { const de = (s, p) => getComputedStyle(document.querySelector(s))[p];
+    return [de('body', 'backgroundColor'), de('body', 'color'), de('.logo img', 'filter'), de('.boton.principal', 'color')]; })()`);
+  igual(css, ['rgb(20, 17, 15)', 'rgb(243, 237, 230)', 'invert(1)', 'rgb(42, 23, 8)']);
+  await foto('pc-17-modo-oscuro');
+  await js('document.fonts.ready');
+  const sin = (await cdp('Page.captureScreenshot', { format: 'png' })).data;
+  await cdp('Emulation.setAutoDarkModeOverride', { enabled: true });
+  const con = (await cdp('Page.captureScreenshot', { format: 'png' })).data;
+  await cdp('Emulation.setAutoDarkModeOverride', {});
+  if (sin !== con) throw new Error('El oscurecido automático del navegador cambió la página');
+  await tamano(412, 915, true);
+  await js("location.hash = '#/nueva'");
+  await ve('Guardar como Recibida');
+  await revisarCelular('nueva en modo oscuro');
+  await foto('cel-09-modo-oscuro');
+  await cdp('Emulation.setEmulatedMedia', { features: [] });
+  igual(await js("getComputedStyle(document.body).backgroundColor"), 'rgb(250, 247, 242)');
+});
+
+await paso('N19', 'PEN-005 (M15-4): en computadora, tras 15 minutos sin actividad vuelve al inicio y cierra la sesión en el servicio', async () => {
+  await tamano(1366, 768);
+  await js("location.hash = '#/'");
+  await ve('ORD-1001');
+  // Se adelanta el reloj de la página 15 minutos en lugar de esperar.
+  await js('(() => { window.relojReal = Date.now; const real = Date.now.bind(Date); Date.now = () => real() + 15 * 60_000 + 1000; dispatchEvent(new Event("focus")); })()');
+  await ve('la sesión se cerró tras 15 minutos sin actividad');
+  await js('Date.now = window.relojReal');
+  if (await js("!!document.querySelector('.menu')")) throw new Error('Siguen a la vista los datos del taller');
+  await hasta("fetch('/api/sesion').then((r) => r.status === 401)", 'sesión cerrada en el servicio');
+  await foto('pc-18-sesion-cerrada-por-inactividad');
+  igual(fallosPagina, []);
+});
+
 const fallas = resultados.filter((r) => r.resultado !== 'Pasa').length;
 for (const r of resultados) console.log(`${r.resultado === 'Pasa' ? '✔' : '✖'} ${r.id} ${r.descripcion}${r.resultado === 'Pasa' ? '' : ` → ${r.observado}`}`);
 console.log(`${resultados.length - fallas} de ${resultados.length} pasan. Capturas en ${CAPTURAS}`);

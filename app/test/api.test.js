@@ -3,7 +3,7 @@
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, createHash } from 'node:crypto';
 import { crearPool } from '../src/bd.js';
 import { crearServidor } from '../src/servidor.js';
 
@@ -39,11 +39,19 @@ function navegador(raiz = () => base) {
     get: (ruta, h) => pedir('GET', ruta, undefined, h),
     post: (ruta, cuerpo, h) => pedir('POST', ruta, cuerpo, h),
     salir: () => pedir('DELETE', '/api/sesion'),
-    entrar: (usuario, contrasena = CLAVE) => pedir('POST', '/api/sesion', { usuario, contrasena }),
+    entrar: (usuario, contrasena = CLAVE, h) => pedir('POST', '/api/sesion', { usuario, contrasena }, h),
     get galleta() { return galleta; },
     set galleta(v) { galleta = v; },
   };
 }
+
+// Navegadores de prueba para PEN-005 (M15-4): el plazo depende del dispositivo con que se inicia sesión.
+const COMPUTADORA = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' };
+const CELULAR = { 'User-Agent': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36' };
+const TABLETA = { 'User-Agent': 'Mozilla/5.0 (Linux; Android 13; SM-X200) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' };
+/** Hace como si la sesión de ese navegador llevara ese tiempo sin actividad (solo esa). */
+const envejecer = (b, intervalo) => bd.query('update taller.sesion set ultimo_uso = now() - $2::interval where token_hash = $1',
+  [createHash('sha256').update(b.galleta.split('=')[1]).digest('hex'), intervalo]);
 
 const contar = async (tabla) => (await bd.query(`select count(*)::int as n from taller.${tabla}`)).rows[0].n;
 const totales = async () => [await contar('cliente'), await contar('bicicleta'), await contar('orden')];
@@ -99,7 +107,8 @@ describe('RF-019 · cuentas, roles y sesiones', () => {
     const galleta = r.cabeceras.get('set-cookie');
     assert.match(galleta, /HttpOnly/);
     assert.match(galleta, /SameSite=Strict/);
-    assert.match(galleta, /Max-Age=604800/);
+    assert.match(galleta, /Max-Age=900/); // computadora: 15 minutos (M15-4)
+    assert.equal(r.datos.minutosSinUso, 15);
     assert.equal((await oscar.get('/api/sesion')).datos.usuario.usuario, 'oscar');
   });
 
@@ -213,21 +222,61 @@ describe('RF-019 · cuentas, roles y sesiones', () => {
     assert.equal((await mecanico.entrar('mateo.ruiz', NUEVA)).estado, 200);
   });
 
-  test('PEN-005: la sesión sigue a los 6 días y 23 horas sin uso, y renueva el plazo', async () => {
+  test('PEN-005 (M15-4): en computadora la sesión sigue a los 14 min 50 s sin actividad y renueva el plazo', async () => {
     const b = navegador();
-    await b.entrar('oscar');
-    await bd.query("update taller.sesion set ultimo_uso = now() - interval '6 days 23 hours'");
-    assert.equal((await b.get('/api/sesion')).estado, 200);
-    const { rows } = await bd.query("select count(*)::int as n from taller.sesion where ultimo_uso > now() - interval '1 minute'");
-    assert.equal(rows[0].n, 1);
+    const r = await b.entrar('recepcion', CLAVE, COMPUTADORA);
+    assert.match(r.cabeceras.get('set-cookie'), /Max-Age=900\b/);
+    assert.equal(r.datos.minutosSinUso, 15);
+    await envejecer(b, '14 minutes 50 seconds');
+    const s = await b.get('/api/sesion', COMPUTADORA);
+    assert.equal(s.estado, 200);
+    assert.equal(s.datos.minutosSinUso, 15);
+    assert.match(s.cabeceras.get('set-cookie'), /Max-Age=900\b/);
+    await envejecer(b, '14 minutes 50 seconds'); // el plazo empezó de nuevo con la solicitud anterior
+    assert.equal((await b.get('/api/sesion', COMPUTADORA)).estado, 200);
   });
 
-  test('PEN-005: la sesión se cierra al pasar 7 días sin uso', async () => {
-    await bd.query("update taller.sesion set ultimo_uso = now() - interval '7 days 1 minute'");
-    for (const b of [oscar, recepcion, mecanico]) assert.equal((await b.get('/api/sesion')).estado, 401);
-    await oscar.entrar('oscar');
-    await recepcion.entrar('recepcion');
-    await mecanico.entrar('mateo.ruiz', NUEVA);
+  test('PEN-005 (M15-4): en computadora la sesión se cierra al pasar 15 minutos sin actividad', async () => {
+    const b = navegador();
+    await b.entrar('recepcion', CLAVE, COMPUTADORA);
+    await envejecer(b, '15 minutes 1 second');
+    const r = await b.get('/api/sesion', COMPUTADORA);
+    assert.equal(r.estado, 401);
+    assert.match(r.cabeceras.get('set-cookie'), /Max-Age=0/);
+    assert.equal((await b.post('/api/clientes/buscar', { telefono: '5512345678' }, COMPUTADORA)).estado, 401);
+  });
+
+  test('PEN-005 (M15-4): en un celular Android la sesión dura 7 días sin actividad', async () => {
+    const b = navegador();
+    const r = await b.entrar('oscar', CLAVE, CELULAR);
+    assert.match(r.cabeceras.get('set-cookie'), /Max-Age=604800\b/);
+    assert.equal(r.datos.minutosSinUso, 7 * 24 * 60);
+    await envejecer(b, '6 days 23 hours');
+    assert.equal((await b.get('/api/sesion', CELULAR)).estado, 200);
+    await envejecer(b, '7 days 1 minute');
+    assert.equal((await b.get('/api/sesion', CELULAR)).estado, 401);
+  });
+
+  test('PEN-005 (M15-4): una tableta cuenta como computadora y cambiar de navegador no alarga el plazo', async () => {
+    const b = navegador();
+    assert.match((await b.entrar('oscar', CLAVE, TABLETA)).cabeceras.get('set-cookie'), /Max-Age=900\b/);
+    const r = await b.get('/api/sesion', CELULAR); // la misma cookie, ahora anunciándose como celular
+    assert.equal(r.datos.minutosSinUso, 15);
+    assert.match(r.cabeceras.get('set-cookie'), /Max-Age=900\b/);
+    await envejecer(b, '15 minutes 1 second');
+    assert.equal((await b.get('/api/sesion', CELULAR)).estado, 401);
+  });
+
+  test('PEN-005: las sesiones vencidas se borran al abrir otra y las vigentes se conservan', async () => {
+    const vieja = navegador();
+    await vieja.entrar('mateo.ruiz', NUEVA, COMPUTADORA);
+    await envejecer(vieja, '16 minutes');
+    const vencidas = async () => (await bd.query(
+      'select count(*)::int as n from taller.sesion where ultimo_uso <= now() - make_interval(mins => minutos_sin_uso)')).rows[0].n;
+    assert.ok(await vencidas() >= 1);
+    await navegador().entrar('mateo.ruiz', NUEVA, CELULAR);
+    assert.equal(await vencidas(), 0);
+    for (const b of [oscar, recepcion, mecanico]) assert.equal((await b.get('/api/sesion')).estado, 200);
   });
 
   const fallar = async (usuario, veces) => {

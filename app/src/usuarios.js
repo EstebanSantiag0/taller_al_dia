@@ -14,7 +14,7 @@ const resumenFalso = cifrar('cuenta que no existe');
 
 const publico = (u) => ({ id: u.id, usuario: u.usuario, nombre: u.nombre, rol: u.rol, activo: u.activo });
 
-export async function iniciarSesion(bd, cuerpo) {
+export async function iniciarSesion(bd, cuerpo, minutos) {
   const datos = objeto(cuerpo);
   const usuario = typeof datos.usuario === 'string' ? datos.usuario.trim().toLowerCase() : '';
   const contrasena = typeof datos.contrasena === 'string' ? datos.contrasena : '';
@@ -43,7 +43,7 @@ export async function iniciarSesion(bd, cuerpo) {
     await registrar(bd, u.id, 'inicio_cuenta_desactivada');
     throw new ErrorApp(403, 'ERR-001', 'Esta cuenta no puede iniciar sesión. Consulte al propietario del taller.');
   }
-  return { usuario: publico(u), token: await sesiones.abrir(bd, u.id) };
+  return { usuario: publico(u), token: await sesiones.abrir(bd, u.id, minutos) };
 }
 
 export async function listar(bd) {

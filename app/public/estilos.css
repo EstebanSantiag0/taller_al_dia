@@ -1,12 +1,27 @@
-/* Colores y tipografías del prototipo v0.3 del Equipo V. */
+/* Colores y tipografías del prototipo v0.3 del Equipo V. Tema claro y, si el dispositivo lo pide, tema oscuro. */
 :root {
   --fondo: #FAF7F2; --tarjeta: #FFFFFF; --suave: #F5F2EB; --borde: #E2DDD3; --borde-claro: #EAE5DC;
   --primario: #7A4E2D; --primario-oscuro: #5F3718; --primario-suave: #F5EDE4; --anillo: #A3704C;
   --texto: #1C1C19; --texto-2: #63584F;
   --error: #BA1A1A; --error-suave: #FDECEB; --exito: #2D6A4F; --exito-suave: #E8F5EE;
   --alerta: #9C5400; --alerta-suave: #FEF3E2; --info: #3D4F7A; --info-suave: #ECEFF6;
+  --sobre-primario: #FFFFFF; --campo: #FFFFFF; --campo-borde: #8F857A;
+  --aviso: #2D6A4F; --sombra: #35261640; --velo: #1c1c1999; --logo-filtro: none;
   --serif: 'Newsreader', Georgia, serif;
-  color-scheme: light;
+  /* Declarar los dos temas evita que el navegador oscurezca la página por su cuenta. */
+  color-scheme: light dark;
+}
+/* Tema oscuro: los mismos tonos café del taller sobre fondos cálidos, no grises. Lo elige el dispositivo. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #14110F; --tarjeta: #1F1B18; --suave: #2A2420; --borde: #4A413A; --borde-claro: #332C27;
+    --primario: #E2B48C; --primario-oscuro: #F0CCAB; --primario-suave: #3A2A1D; --anillo: #E2B48C;
+    --texto: #F3EDE6; --texto-2: #BFB3A7;
+    --error: #FFB4AB; --error-suave: #43201C; --exito: #8BD3AE; --exito-suave: #173226;
+    --alerta: #F4BD72; --alerta-suave: #3A2A12; --info: #B7C6F0; --info-suave: #1E2539;
+    --sobre-primario: #2A1708; --campo: #171310; --campo-borde: #8A7D71;
+    --aviso: #1F5A41; --sombra: #00000080; --velo: #000000b3; --logo-filtro: invert(1);
+  }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--fondo); color: var(--texto); font: 400 1rem/1.5 'Plus Jakarta Sans', system-ui, sans-serif; }
@@ -26,14 +41,15 @@ p { margin: 0; }
 .marco { display: grid; grid-template-columns: 17rem minmax(0, 1fr); min-height: 100vh; }
 .menu { background: var(--tarjeta); border-right: 1px solid var(--borde-claro); padding: 1rem; display: flex; flex-direction: column; gap: 1.25rem; position: sticky; top: 0; height: 100vh; }
 .marca { display: flex; align-items: center; gap: .75rem; }
-.logo { width: 2.75rem; height: 2.75rem; border-radius: 1rem; background: var(--primario-suave); display: grid; place-items: center; flex: none; }
-.logo img { width: 84%; height: 84%; object-fit: contain; }
+/* Logo sin recuadro: la bicicleta va directo sobre la tarjeta (negra en tema claro, blanca en el oscuro). */
+.logo { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; flex: none; }
+.logo img { width: 100%; height: 100%; object-fit: contain; filter: var(--logo-filtro); }
 .marca strong { display: block; font: 600 1.15rem var(--serif); }
 .marca small { color: var(--texto-2); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
 .solo-celular { display: none; }
 .menu nav { display: flex; flex-direction: column; gap: .4rem; }
 .menu nav a { display: flex; align-items: center; gap: .6rem; min-height: 3rem; padding: 0 .9rem; border-radius: .9rem; color: var(--texto-2); font-weight: 650; text-decoration: none; }
-.menu nav a[aria-current='page'] { background: var(--primario); color: #fff; }
+.menu nav a[aria-current='page'] { background: var(--primario); color: var(--sobre-primario); }
 .cuenta { margin-top: auto; display: flex; flex-direction: column; gap: .5rem; }
 .cuenta div { background: var(--suave); border-radius: 1rem; padding: .7rem .9rem; min-width: 0; }
 .cuenta strong { display: block; font-size: .95rem; overflow-wrap: anywhere; }
@@ -72,13 +88,13 @@ p { margin: 0; }
 .chip.folio { background: var(--primario-suave); color: var(--primario-oscuro); font-family: ui-monospace, monospace; }
 
 button, .boton { font: inherit; font-weight: 700; min-height: 3rem; padding: 0 1.25rem; border-radius: 999px; border: 1px solid var(--borde); background: var(--tarjeta); color: var(--texto); display: inline-flex; align-items: center; justify-content: center; gap: .5rem; cursor: pointer; text-decoration: none; touch-action: manipulation; }
-button.principal, .boton.principal { background: var(--primario); border-color: var(--primario); color: #fff; }
+button.principal, .boton.principal { background: var(--primario); border-color: var(--primario); color: var(--sobre-primario); }
 button.principal:hover, .boton.principal:hover { background: var(--primario-oscuro); }
 button:disabled { opacity: .6; cursor: progress; }
 
 .campo { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
 .campo label, legend { font-size: .9rem; font-weight: 700; }
-.campo input, .campo textarea { font: inherit; width: 100%; min-height: 3rem; padding: .65rem .85rem; border-radius: .8rem; border: 1px solid #8F857A; background: #fff; color: inherit; }
+.campo input, .campo textarea { font: inherit; width: 100%; min-height: 3rem; padding: .65rem .85rem; border-radius: .8rem; border: 1px solid var(--campo-borde); background: var(--campo); color: inherit; }
 .campo textarea { min-height: 6rem; resize: vertical; }
 .campo [aria-invalid='true'] { border: 2px solid var(--error); }
 .mensaje-error { color: var(--error); font-size: .85rem; font-weight: 700; display: flex; gap: .3rem; align-items: center; }
@@ -89,7 +105,7 @@ button:disabled { opacity: .6; cursor: progress; }
 @media (max-width: 560px) { .rejilla { grid-template-columns: minmax(0, 1fr); } }
 fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
 .opciones { display: flex; flex-wrap: wrap; gap: .5rem; }
-.opciones label { display: flex; align-items: center; gap: .5rem; min-height: 3rem; padding: 0 .9rem; border: 1px solid var(--borde); border-radius: .9rem; background: #fff; cursor: pointer; font-weight: 600; font-size: .95rem; }
+.opciones label { display: flex; align-items: center; gap: .5rem; min-height: 3rem; padding: 0 .9rem; border: 1px solid var(--borde); border-radius: .9rem; background: var(--campo); cursor: pointer; font-weight: 600; font-size: .95rem; }
 .opciones label:has(:checked) { border: 2px solid var(--primario); background: var(--primario-suave); }
 .opciones input { accent-color: var(--primario); width: 1.1rem; height: 1.1rem; }
 .sugerencias button { min-height: 2.75rem; font-size: .85rem; font-weight: 600; background: var(--suave); border-color: transparent; }
@@ -103,7 +119,7 @@ fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: colu
 .acceso { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1.25rem; }
 .acceso .tarjeta { width: 100%; max-width: 27rem; }
 .acceso .cabeza { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .4rem; }
-.acceso .logo { width: 4.5rem; height: 4.5rem; border-radius: 1.5rem; }
+.acceso .logo { width: 5rem; height: 5rem; }
 
 /* Flecha para salir de un formulario: solo en celular */
 .boton.atras { display: none; }
@@ -129,10 +145,10 @@ dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
 
 .lista-usuarios { list-style: none; margin: 0; }
 
-dialog { border: 0; border-radius: 1.5rem; padding: 0; width: min(32rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); color: inherit; }
-dialog::backdrop { background: #1c1c1999; }
+dialog { border: 1px solid var(--borde-claro); background: var(--tarjeta); border-radius: 1.5rem; padding: 0; width: min(32rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); color: inherit; }
+dialog::backdrop { background: var(--velo); }
 dialog form { padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
 body:has(dialog[open]) { overflow: hidden; }
 
 #aviso { position: fixed; left: 50%; transform: translateX(-50%); bottom: 1.25rem; width: max-content; max-width: calc(100vw - 2rem); z-index: 10; }
-#aviso p { background: var(--exito); color: #fff; font-weight: 700; padding: .8rem 1.25rem; border-radius: 1rem; box-shadow: 0 6px 24px #35261640; }
+#aviso p { background: var(--aviso); color: #fff; font-weight: 700; padding: .8rem 1.25rem; border-radius: 1rem; box-shadow: 0 6px 24px var(--sombra); }

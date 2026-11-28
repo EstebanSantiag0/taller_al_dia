@@ -17,13 +17,16 @@ create table if not exists taller.usuario (
 );
 create unique index if not exists usuario_nombre_unico on taller.usuario (usuario);
 
--- Sesiones (PEN-005: se cierran tras 7 días sin uso). Solo se guarda el resumen del identificador.
+-- Sesiones. Solo se guarda el resumen del identificador. PEN-005 (cerrado con M15-4): se cierran tras
+-- minutos_sin_uso sin actividad: 15 en una computadora, 10080 (7 días) en un celular Android.
 create table if not exists taller.sesion (
   token_hash text        primary key,
   usuario_id bigint      not null references taller.usuario (id),
   creada     timestamptz not null default now(),
   ultimo_uso timestamptz not null default now()
 );
+alter table taller.sesion add column if not exists minutos_sin_uso integer not null default 15
+  check (minutos_sin_uso between 1 and 10080);
 create index if not exists sesion_usuario on taller.sesion (usuario_id);
 
 -- Límite de intentos de inicio de sesión. Se cuenta por el nombre escrito, exista o no la cuenta.

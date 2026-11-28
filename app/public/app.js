@@ -5,6 +5,10 @@ const aviso = document.getElementById('aviso');
 const NOMBRE_ROL = { REC: 'Recepción', MEC: 'Mecánico', PRO: 'Propietario' };
 const TALLER = ['REC', 'PRO'];
 let yo = null; // persona con sesión
+// PEN-005 (M15-4): el servicio cierra la sesión tras 15 minutos sin actividad en computadora y 7 días en celular.
+// La interfaz regresa al inicio a tiempo para no dejar datos a la vista en la computadora de recepción.
+let minutosSesion = 15;
+let ultimoContacto = 0; // cuándo se envió la última solicitud atendida (renueva el plazo)
 
 /* ---------- utilidades ---------- */
 function h(etiqueta, atributos = {}, ...hijos) {
@@ -38,6 +42,7 @@ function avisar(texto) {
 
 async function api(metodo, ruta, cuerpo) {
   let respuesta;
+  const enviada = Date.now();
   try {
     respuesta = await fetch(ruta, {
       method: metodo,
@@ -50,7 +55,11 @@ async function api(metodo, ruta, cuerpo) {
     throw { estado: 0, mensaje: `No hay conexión con el sistema. ${detalle}` };
   }
   const datos = await respuesta.json().catch(() => ({ mensaje: 'El sistema respondió de forma inesperada.' }));
-  if (respuesta.ok) return datos;
+  if (respuesta.ok) {
+    ultimoContacto = enviada;
+    if (datos.minutosSinUso) minutosSesion = datos.minutosSinUso;
+    return datos;
+  }
   if (respuesta.status === 401 && yo) {
     yo = null;
     verAcceso('Su sesión terminó. Inicie sesión de nuevo.');
@@ -440,9 +449,39 @@ function verUsuarios() {
     titulo('Usuarios y cuentas', 'Cada persona entra con su propia cuenta y tiene un solo rol.',
       boton('Nuevo usuario', { class: 'principal', onclick: nuevo }, 'person_add')),
     zona,
-    h('div', { class: 'fila' }, ficticio(), chip('Supuesto: solo el propietario administra usuarios', 'info')));
+    h('div', { class: 'fila' }, ficticio()));
   refrescar();
 }
+
+/* ---------- sesión sin actividad (PEN-005, M15-4) ---------- */
+const plazo = (m) => (m % 1440 === 0 ? `${m / 1440} días` : `${m} minutos`);
+
+/** Si ya pasó el plazo sin actividad, regresa al inicio de sesión. */
+function revisarSesion() {
+  if (!yo || Date.now() < ultimoContacto + minutosSesion * 60_000) return false;
+  yo = null;
+  api('DELETE', '/api/sesion').catch(() => {});
+  history.replaceState(null, '', '#/');
+  verAcceso(`Por seguridad, la sesión se cerró tras ${plazo(minutosSesion)} sin actividad. Inicie sesión de nuevo.`);
+  return true;
+}
+
+// Tocar, escribir o desplazarse cuenta como actividad: se avisa al servicio (como mucho cada 20 segundos en
+// computadora y cada 5 minutos en celular) para que no cierre la sesión mientras se llena un formulario.
+let renovando = false;
+async function hayActividad() {
+  if (!yo || revisarSesion() || renovando) return;
+  if (Date.now() - ultimoContacto < (minutosSesion > 60 ? 300_000 : 20_000)) return;
+  renovando = true;
+  try { await api('GET', '/api/sesion'); } catch { /* sin conexión: se intenta con el siguiente movimiento */ }
+  renovando = false;
+}
+for (const tipo of ['pointerdown', 'keydown', 'input', 'wheel', 'touchstart']) {
+  document.addEventListener(tipo, hayActividad, { capture: true, passive: true });
+}
+document.addEventListener('visibilitychange', revisarSesion);
+window.addEventListener('focus', revisarSesion);
+setInterval(revisarSesion, 10_000);
 
 /* ---------- navegación ---------- */
 function navegar() {

@@ -1,6 +1,6 @@
-// Límite de intentos de inicio de sesión (decisión del líder, 26 nov 2026: 3 intentos).
+// Límite de intentos de inicio de sesión: 3 intentos (decisión del líder, 26 nov 2026; confirmado en M15-3).
 export const INTENTOS_MAXIMOS = 3;
-export const MINUTOS_DE_BLOQUEO = 15; // duración propuesta, por validar
+export const MINUTOS_DE_BLOQUEO = 15; // confirmado por Óscar (M15-3, 27 nov 2026)
 
 /**
  * Cuenta el intento antes de revisar la contraseña, así muchas solicitudes simultáneas no obtienen
