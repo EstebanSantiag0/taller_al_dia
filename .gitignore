@@ -85,3 +85,6 @@ Thumbs.db
 .claude/settings.local.json
 docs/*
 CLAUDE.md
+
+# ── Documentos privados del equipo (no van al repositorio público) ──
+Documents/Evaluacion_*.pdf
