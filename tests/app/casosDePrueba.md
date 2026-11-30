@@ -1,7 +1,7 @@
 # Casos de prueba
 
 Pruebas manuales de la aplicación publicada hechas el 28 de noviembre de 2026.
-Todos los datos (nombres, teléfonos, bicicletas) son ficitcios. 
+Todos los datos (nombres, teléfonos, bicicletas) son fictcios. 
 
 | # | Caso | Esperado | Resultado | Captura | Nota |
 |---|------|----------|-----------|---------|------|
