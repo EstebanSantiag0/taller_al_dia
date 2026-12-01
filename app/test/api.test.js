@@ -1,4 +1,4 @@
-// Pruebas del servicio (RF-019 y RF-001). Se ejecutan con: npm test
+// Pruebas del servicio de la Entrega 1 (RF-019 y RF-001). Se ejecutan con: npm test
 // Todos los datos son FICTICIOS.
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -199,8 +199,7 @@ describe('RF-019 · cuentas, roles y sesiones', () => {
       'Usuario o contraseña incorrectos.');
   });
 
-  test('CA-022, primera parte: Recepción intenta autorizar un precio o una corrección',
-    { skip: 'RF-004 y RF-014 no están en este incremento: no hay qué autorizar' }, () => {});
+  // CA-022, primera parte (Recepción intenta autorizar un precio o una corrección): test/entrega2.test.js.
 
   test('el propietario vuelve a activar la cuenta', async () => {
     assert.equal((await oscar.post(`/api/usuarios/${ids.REC}/activar`)).estado, 200);
@@ -489,14 +488,19 @@ describe('RF-001 · recibir una bicicleta', () => {
     assert.equal(await contar('cliente'), c + 1);
   });
 
-  test('PER-001: el mecánico no registra ni consulta órdenes ni clientes', async () => {
+  test('PER-001 y PER-006: el mecánico no registra órdenes ni clientes y solo ve las asignadas a él', async () => {
     const antes = await totales();
-    for (const r of [await mecanico.post('/api/ordenes', orden()), await mecanico.get('/api/ordenes'),
-      await mecanico.get(`/api/ordenes/${primera.folio}`),
+    for (const r of [await mecanico.post('/api/ordenes', orden()),
       await mecanico.post('/api/clientes/buscar', { telefono: '5550000001' })]) {
       assert.equal(r.estado, 403);
       assert.equal(r.datos.mensaje, 'Acceso no autorizado');
     }
+    // Entrega 2: su lista solo trae las órdenes asignadas a él; una ajena responde igual que una inexistente.
+    assert.deepEqual((await mecanico.get('/api/ordenes')).datos.ordenes, []);
+    const ajena = await mecanico.get(`/api/ordenes/${primera.folio}`);
+    const inexistente = await mecanico.get('/api/ordenes/ORD-999999');
+    assert.equal(ajena.estado, 404);
+    assert.deepEqual(ajena.datos, inexistente.datos);
     assert.deepEqual(await totales(), antes);
   });
 

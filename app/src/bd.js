@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import pg from 'pg';
 
 pg.types.setTypeParser(20, Number); // bigint: los identificadores de este sistema caben en un número
+// numeric: importes de hasta 99 999 999.99; las sumas se hacen en PostgreSQL y en el servicio se comparan en centavos.
+pg.types.setTypeParser(1700, Number);
 
 // Certificado raíz público de Supabase (no es un secreto; es el mismo para todos los proyectos).
 const RAIZ_SUPABASE = new URL('../certs/supabase-ca.crt', import.meta.url);

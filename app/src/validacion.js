@@ -1,5 +1,6 @@
 // Validación en el servicio (DAT-001, DAT-002, DAT-003 y DAT-011). La interfaz no sustituye esto.
 import { datosInvalidos } from './errores.js';
+import { aCentavos } from './dinero.js';
 
 export const ROLES = ['REC', 'MEC', 'PRO'];
 export const CONTRASENA_MIN = 8; // Supuesto del equipo: el SRS no fija longitud
@@ -49,6 +50,34 @@ export function revisor() {
       if (!ROLES.includes(valor)) campos[campo] = 'Elija un rol.';
       return valor;
     },
+    /** Cantidad entera (también acepta el texto «12»). */
+    entero(valor, campo, etiqueta, { min = 0, max = 100_000, opcional = false } = {}) {
+      const vacio = valor === undefined || valor === null || (typeof valor === 'string' && !valor.trim());
+      if (vacio) {
+        if (!opcional) campos[campo] = `Capture ${etiqueta}.`;
+        return null;
+      }
+      const n = typeof valor === 'string' && /^\s*-?\d{1,7}\s*$/.test(valor) ? Number(valor) : valor;
+      if (!Number.isSafeInteger(n)) campos[campo] = 'Use un número entero.';
+      else if (n < min) campos[campo] = `Use un número de al menos ${min}.`;
+      else if (n > max) campos[campo] = `Use un número de como máximo ${max}.`;
+      else return n;
+      return null;
+    },
+    /** Importe en pesos con hasta dos decimales; devuelve centavos. */
+    importe(valor, campo, etiqueta, { minimo = 0 } = {}) {
+      const vacio = valor === undefined || valor === null || (typeof valor === 'string' && !valor.trim());
+      if (vacio) { campos[campo] = `Capture ${etiqueta}.`; return null; }
+      const c = aCentavos(valor);
+      if (c === null) campos[campo] = 'Use un importe en pesos con hasta dos decimales, por ejemplo 150 o 150.50.';
+      else if (c < minimo) campos[campo] = minimo === 1 ? 'Debe ser mayor que cero.' : `Debe ser de al menos ${minimo / 100}.`;
+      else return c;
+      return null;
+    },
+    opcion(valor, campo, opciones, mensaje) {
+      if (!opciones.includes(valor)) { campos[campo] = mensaje; return null; }
+      return valor;
+    },
     terminar() {
       if (Object.keys(campos).length) throw datosInvalidos(campos);
     },
@@ -58,3 +87,4 @@ export function revisor() {
 /** Identificador entero positivo; cualquier otra cosa no es un identificador. */
 export const esId = (v) => Number.isSafeInteger(v) && v > 0;
 export const objeto = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+export const lista = (v) => (Array.isArray(v) ? v : []);

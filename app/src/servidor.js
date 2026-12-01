@@ -9,6 +9,12 @@ import { registrar } from './auditoria.js';
 import * as sesiones from './sesiones.js';
 import * as usuarios from './usuarios.js';
 import * as ordenes from './ordenes.js';
+import * as presupuestos from './presupuestos.js';
+import * as servicios from './servicios.js';
+import * as inventario from './inventario.js';
+import * as operaciones from './operaciones.js';
+import * as reportes from './reportes.js';
+import { noSeBorra } from './errores.js';
 
 const archivo = (nombre) => readFileSync(new URL(`../public/${nombre}`, import.meta.url));
 const ESTATICOS = new Map([
@@ -28,9 +34,14 @@ const CABECERAS = {
   'Referrer-Policy': 'no-referrer',
 };
 
-const TALLER = ['REC', 'PRO']; // PER-001
-const PROPIETARIO = ['PRO']; // PER-013
+const TALLER = ['REC', 'PRO']; // PER-001, PER-002, PER-010, PER-011
+const PROPIETARIO = ['PRO']; // PER-003, PER-004, PER-005, PER-009, PER-012, PER-013
+const MECANICO = ['MEC']; // PER-007, PER-008
+const TODOS = ['REC', 'MEC', 'PRO'];
 const id = (texto) => Number(texto);
+const FOLIO = '(ORD-\\d{1,12})';
+const NUM = '([1-9]\\d{0,14})';
+const ruta = (texto) => new RegExp(`^${texto}$`);
 
 // [método, ruta, roles permitidos (null = sin sesión), función]
 const RUTAS = [
@@ -50,7 +61,7 @@ const RUTAS = [
 
   ['GET', /^\/api\/usuarios$/, PROPIETARIO, async (c) => ({ usuarios: await usuarios.listar(c.bd) })],
   ['POST', /^\/api\/usuarios$/, PROPIETARIO,
-    async (c) => ({ estado: 201, usuario: await usuarios.crear(c.bd, c.actor, c.cuerpo) })],
+    async (c) => ({ http: 201, usuario: await usuarios.crear(c.bd, c.actor, c.cuerpo) })],
   ['POST', /^\/api\/usuarios\/([1-9]\d{0,14})\/(desactivar|activar)$/, PROPIETARIO,
     async (c, [n, accion]) => ({ usuario: await usuarios.cambiarActivo(c.bd, c.actor, id(n), accion === 'activar') })],
   ['POST', /^\/api\/usuarios\/([1-9]\d{0,14})\/contrasena$/, PROPIETARIO,
@@ -59,11 +70,77 @@ const RUTAS = [
   // El teléfono viaja en el cuerpo para que no quede en direcciones ni en registros.
   ['POST', /^\/api\/clientes\/buscar$/, TALLER,
     async (c) => ({ clientes: await ordenes.buscarClientes(c.bd, c.cuerpo?.telefono) })],
-  ['GET', /^\/api\/ordenes$/, TALLER, async (c) => ({ ordenes: await ordenes.listar(c.bd) })],
+  // RF-007: el texto buscado (nombre o teléfono) viaja en el cuerpo, no en la dirección.
+  ['GET', /^\/api\/ordenes$/, TODOS, async (c) => ({ ordenes: await ordenes.listar(c.bd, c.actor) })],
+  ['POST', /^\/api\/ordenes\/buscar$/, TALLER,
+    async (c) => ({ ordenes: await ordenes.listar(c.bd, c.actor, c.cuerpo?.q) })],
   ['POST', /^\/api\/ordenes$/, TALLER,
-    async (c) => ({ estado: 201, orden: await ordenes.crear(c.bd, c.actor, c.cuerpo) })],
-  ['GET', /^\/api\/ordenes\/(ORD-\d{1,12})$/, TALLER,
-    async (c, [folio]) => ({ orden: await ordenes.detalle(c.bd, folio) })],
+    async (c) => ({ http: 201, orden: await ordenes.crear(c.bd, c.actor, c.cuerpo) })],
+  ['GET', ruta(`/api/ordenes/${FOLIO}`), TODOS,
+    async (c, [folio]) => ({ orden: await ordenes.detalle(c.bd, c.actor, folio) })],
+  // PER-014 y RN-001: nada se borra; la orden se cancela con un motivo (ERR-006).
+  ['DELETE', ruta(`/api/ordenes/${FOLIO}(?:/presupuestos/${NUM})?`), TALLER, async () => { throw noSeBorra(); }],
+
+  // RF-003, RF-004, RF-005 y RF-009
+  ['POST', ruta(`/api/ordenes/${FOLIO}/presupuestos`), TALLER,
+    async (c, [folio]) => ({ http: 201, ...await presupuestos.crear(c.bd, c.actor, folio, c.cuerpo) })],
+  ['POST', ruta(`/api/ordenes/${FOLIO}/presupuestos/${NUM}`), TALLER,
+    async (c, [folio, v]) => presupuestos.editar(c.bd, c.actor, folio, id(v), c.cuerpo)],
+  ['POST', ruta(`/api/ordenes/${FOLIO}/presupuestos/${NUM}/autorizar`), PROPIETARIO,
+    async (c, [folio, v]) => presupuestos.autorizar(c.bd, c.actor, folio, id(v), c.cuerpo)],
+  ['POST', ruta(`/api/ordenes/${FOLIO}/presupuestos/${NUM}/respuesta`), TALLER,
+    async (c, [folio, v]) => presupuestos.responder(c.bd, c.actor, folio, id(v), c.cuerpo)],
+
+  ['POST', ruta(`/api/ordenes/${FOLIO}/mecanico`), PROPIETARIO, // RF-006
+    async (c, [folio]) => ordenes.asignar(c.bd, c.actor, folio, c.cuerpo)],
+  ['POST', ruta(`/api/ordenes/${FOLIO}/observaciones`), TODOS, // RF-008
+    async (c, [folio]) => ({ http: 201, entrada: await ordenes.observar(c.bd, c.actor, folio, c.cuerpo) })],
+  ['POST', ruta(`/api/ordenes/${FOLIO}/piezas`), MECANICO, // RF-010
+    async (c, [folio]) => ordenes.confirmarPiezas(c.bd, c.actor, folio, c.cuerpo)],
+  ['POST', ruta(`/api/ordenes/${FOLIO}/pagos`), TALLER, // RF-015
+    async (c, [folio]) => ({ http: 201, ...await ordenes.pagar(c.bd, c.actor, folio, c.cuerpo) })],
+  ['POST', ruta(`/api/ordenes/${FOLIO}/entregar`), TALLER, // RF-016
+    async (c, [folio]) => ordenes.entregar(c.bd, c.actor, folio)],
+  ['POST', ruta(`/api/ordenes/${FOLIO}/cancelar`), TALLER, // RF-017
+    async (c, [folio]) => ordenes.cancelar(c.bd, c.actor, folio, c.cuerpo)],
+  ['POST', ruta(`/api/ordenes/${FOLIO}/revision`), PROPIETARIO,
+    async (c, [folio]) => ordenes.resolverRevision(c.bd, c.actor, folio, c.cuerpo)],
+  ['POST', ruta(`/api/ordenes/${FOLIO}/devolucion`), TALLER,
+    async (c, [folio]) => ordenes.devolver(c.bd, c.actor, folio)],
+
+  // RF-002 catálogo de servicios
+  ['GET', /^\/api\/servicios$/, TALLER, async (c) => ({ servicios: await servicios.listar(c.bd) })],
+  ['POST', /^\/api\/servicios$/, PROPIETARIO,
+    async (c) => ({ http: 201, servicio: await servicios.crear(c.bd, c.actor, c.cuerpo) })],
+  ['POST', ruta(`/api/servicios/${NUM}`), PROPIETARIO,
+    async (c, [n]) => ({ servicio: await servicios.editar(c.bd, c.actor, id(n), c.cuerpo) })],
+
+  // RF-011 a RF-014 inventario y correcciones
+  ['GET', /^\/api\/inventario$/, TODOS, async (c) => inventario.listar(c.bd, c.actor)],
+  ['POST', /^\/api\/inventario$/, PROPIETARIO,
+    async (c) => ({ http: 201, variante: await inventario.crear(c.bd, c.actor, c.cuerpo) })],
+  ['POST', ruta(`/api/inventario/${NUM}`), PROPIETARIO,
+    async (c, [n]) => ({ variante: await inventario.editar(c.bd, c.actor, id(n), c.cuerpo) })],
+  ['POST', ruta(`/api/inventario/${NUM}/entrada`), PROPIETARIO,
+    async (c, [n]) => ({ http: 201, ...await inventario.entrada(c.bd, c.actor, id(n), c.cuerpo) })],
+  ['GET', ruta(`/api/inventario/${NUM}/movimientos`), TALLER,
+    async (c, [n]) => inventario.movimientos(c.bd, id(n))],
+  ['POST', ruta(`/api/movimientos/${NUM}/correccion`), MECANICO,
+    async (c, [n]) => ({ http: 201, correccion: await inventario.solicitarCorreccion(c.bd, c.actor, id(n), c.cuerpo) })],
+  ['POST', ruta(`/api/correcciones/${NUM}/aprobar`), PROPIETARIO,
+    async (c, [n]) => inventario.aprobarCorreccion(c.bd, c.actor, id(n), c.cuerpo)],
+  ['POST', ruta(`/api/correcciones/${NUM}/rechazar`), PROPIETARIO,
+    async (c, [n]) => inventario.rechazarCorreccion(c.bd, c.actor, id(n))],
+
+  // RF-020: «Comprobar» una operación cuya respuesta no llegó.
+  ['GET', /^\/api\/operaciones\/([A-Za-z0-9_-]{8,64})$/, TODOS,
+    async (c, [clave]) => operaciones.consultar(c.bd, c.actor, clave)],
+
+  // Pantallas del propietario
+  ['GET', /^\/api\/pendientes$/, PROPIETARIO, async (c) => reportes.pendientes(c.bd)],
+  ['GET', /^\/api\/personal$/, PROPIETARIO, async (c) => reportes.personal(c.bd)],
+  ['GET', /^\/api\/estadisticas$/, PROPIETARIO, async (c) => reportes.estadisticas(c.bd)], // RF-018
+  ['GET', /^\/api\/auditoria$/, PROPIETARIO, async (c) => ({ registros: await reportes.auditoria(c.bd) })],
 ];
 
 async function leerCuerpo(peticion) {
@@ -74,7 +151,7 @@ async function leerCuerpo(peticion) {
   let total = 0;
   for await (const parte of peticion) {
     total += parte.length;
-    if (total > 10_000) throw new ErrorApp(413, 'ERR-002', 'La solicitud es demasiado grande.');
+    if (total > 20_000) throw new ErrorApp(413, 'ERR-002', 'La solicitud es demasiado grande.');
     partes.push(parte);
   }
   try {
@@ -147,8 +224,9 @@ export function crearServidor(bd, { produccion = false } = {}) {
       }
       if (metodo === 'POST') contexto.cuerpo = await leerCuerpo(peticion);
 
-      const { estado = 200, ...datos } = await atender(contexto, coincidencia.slice(1));
-      return json(estado, datos);
+      // «http» es el código de la respuesta; «estado» queda libre para el estado de la orden.
+      const { http = 200, ...datos } = await atender(contexto, coincidencia.slice(1));
+      return json(http, datos);
     } catch (e) {
       if (e instanceof ErrorApp) {
         // ERR-001 se registra en auditoría (salvo la consulta rutinaria de "¿tengo sesión?").
@@ -158,6 +236,10 @@ export function crearServidor(bd, { produccion = false } = {}) {
           await registrar(bd, actor?.id, 'acceso_denegado', `${peticion.method} ${ruta}`).catch(() => {});
         }
         return json(e.estado, { codigo: e.codigo, mensaje: e.message, ...e.extra });
+      }
+      if (e.code === 'P0006') { // un disparador de la base protegió un registro (RN-001, RN-016)
+        const err = noSeBorra();
+        return json(err.estado, { codigo: err.codigo, mensaje: err.message });
       }
       const referencia = randomBytes(4).toString('hex'); // ERR-010
       console.error(`Incidente ${referencia}:`, e.code || '', e.message);

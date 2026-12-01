@@ -21,5 +21,6 @@ node scripts/preparar-bd.js >/dev/null # repetirlo no debe fallar
 if [ "${1:-}" = "navegador" ]; then
   node test/navegador.mjs
 else
-  node --test --test-reporter=spec test/*.test.js
+  # Uno tras otro: los archivos comparten la base temporal.
+  node --test --test-concurrency=1 --test-reporter=spec test/*.test.js
 fi
