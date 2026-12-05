@@ -23,7 +23,7 @@ Documentación del proyecto (tres PDF y su transcripción a Markdown), el protot
 
 | Archivo | Qué es |
 |---|---|
-| [`SRS_Taller_al_Dia.pdf`](Documents/SRS_Taller_al_Dia.pdf) | **Especificación de requisitos (SRS) v0.2**, 42 páginas, formato IEEE 830. Es el documento normativo. |
+| [`SRS_Taller_al_Dia.pdf`](Documents/SRS_Taller_al_Dia.pdf) | **Especificación de requisitos (SRS) v0.4**, 46 páginas, formato IEEE 830. Es el documento normativo, autorizado por el líder el 5 dic 2026. |
 | [`Reporte_Taller_al_Dia.pdf`](Documents/Reporte_Taller_al_Dia.pdf) | Reporte del segundo parcial: entrevistas de Slack, resumen del SRS, método Scrum, métricas, plan y minuta de alcance. |
 | [`Taller_al_Dia_Flujo_del_sistema_v0.3.pdf`](Documents/Taller_al_Dia_Flujo_del_sistema_v0.3.pdf) | Flujo del sistema: roles, estados de la orden, inventario, cobro, datos y pantallas. |
 | [`taller-al-dia-prototipo-v2.html`](taller-al-dia-prototipo-v2.html) | Prototipo HTML navegable v0.3 (Entrega 0): un solo archivo, sin servidor. Se abre con doble clic. Cómo funciona: [`docs/architecture.md`](docs/architecture.md). |
@@ -99,9 +99,10 @@ publicado en Render, base de datos PostgreSQL en Supabase y cuentas propias.
 
 Los requisitos, el diseño, los prototipos y las decisiones del proyecto son trabajo del **Equipo V (502-B)**; el SRS
 v0.1 es de Oscar Jasiel Velasco García, el prototipo v0.2 de Yamirt Jared Ruiz Santos y el prototipo v0.3, el liderazgo
-del equipo y la comunicación con el cliente de Esteban de Jesús Santiago Torres. Claude (Anthropic) solo ayudó con la
+del equipo y la comunicación con el cliente de Esteban de Jesús Santiago Torres. Claude (Anthropic) ayudó con la
 documentación: la transcripción de los PDF, este README, `CLAUDE.md` y la carpeta `docs/`, además de la redacción del
-SRS v0.2 en LaTeX y del reporte, que el equipo revisó y aprobó, como se declara en esos documentos.
+SRS v0.2 en LaTeX y del reporte, que el equipo revisó y aprobó, como se declara en esos documentos. Claude también redactó las
+versiones 0.3 y 0.4 del SRS a pedido del líder, que las autorizó con su firma.
 
 La **aplicación de la carpeta [`app/`](app/README.md)** (Entrega 1) la escribió principalmente Claude, por decisión del
 líder del equipo, a partir de los requisitos y prototipos del equipo, que debe revisarla. Claude también diseñó las
