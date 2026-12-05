@@ -113,6 +113,9 @@ Defectos críticos encontrados (los que impiden recibir, cobrar o entregar): ___
 
 ---
 
+## Evidencias
+
+---
 ## Autoría
 
 Los criterios CA-001…CA-024 y los CP-001…CP-024 son del SRS del Equipo V (502-B). Esta tabla la armó Claude a
