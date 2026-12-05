@@ -1,5 +1,5 @@
 # Casos de prueba · Entrega final
-Fecha de ejecución: ____  / fecha de publicación: ____ · Probó: Jasiel
+Fecha de ejecución: 03-12-2026  / fecha de publicación: 05-12-2026 · Probó: Jasiel
 ---
 
 ## 1. Criterios de aceptación (CP-001…CP-024)
