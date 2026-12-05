@@ -55,8 +55,8 @@ sección en la versión final.
 | # | Requerimiento | Cuenta | Pasos | Esperado | Resultado | Captura | Nota |
 |---|---------------|--------|-------|----------|-----------|---------|------|
 | R1 | RF-019 | — | Pulsar «Entrar» sin usuario ni contraseña. | Marca los 2 campos y no entra. | Esperado | [R1](R1.png) | Marca los campos y no entra. |
-| R2 | RF-019 · PER-013 | REC | Iniciar sesión con Recepción. | Entra; no ve «Usuarios» ni la auditoría. | Esperado | [R2](R2.png) | La captura es de la Entrega 1: el menú de Recepción solo mostraba «Reparaciones». Repetir en la versión final, donde el menú tiene más secciones, y comprobar que no aparezcan «Usuarios» ni la auditoría. |
-| R3 | RF-001 | REC | Recibir una bicicleta con cliente nuevo (datos inventados). | Se guarda con folio ORD-… en «Recibida». | Esperado | [R3](R3.png) | Orden ORD-1001 creada en «Recibida». |
+| R2 | RF-019 · PER-013 | REC | Iniciar sesión con Recepción. | Entra; no ve «Usuarios» ni la auditoría. | Esperado | [R2](R2.png) | Muestra solo Reparaciones, Inventario y Servicios. No se muestra "Usuarios" ni la auditoria |
+| R3 | RF-001 | REC | Recibir una bicicleta con cliente nuevo (datos inventados). | Se guarda con folio ORD-… en «Recibida». | Esperado | [R3](R3.png) | Orden ORD-1020 creada en «Recibida». |
 | R4 | RF-001 | REC | Recibir con un teléfono de 9 dígitos. | Marca el teléfono, no guarda y conserva lo escrito. | Esperado | [R4](R4.png) | Marca el teléfono de 9 dígitos y no guarda. |
 | R5 | RF-001 | REC | Nombre del cliente de 1 letra. | Marca el nombre y no guarda. | Esperado | [R5](R5.png) | Marca el nombre de 1 letra y no guarda. |
 | R6 | RF-001 | REC | En una recepción nueva, escribir el teléfono del cliente de R3. | Ofrece «Usar a …» y deja elegir su bicicleta u «Otra bicicleta». | Esperado | [R6_1](R6_1.png)<br>[R6_2](R6_2.png) | Con el teléfono del cliente de R3 ofrece usar al cliente registrado y elegir bicicleta u otra. |
@@ -64,7 +64,7 @@ sección en la versión final.
 | R8 | RF-019 · PER-013 | REC | Escribir en la barra de direcciones `…/#/usuarios`. | «Acceso no autorizado». | Esperado | [R8](R8.png) | La dirección `#/usuarios` muestra «Acceso no autorizado». |
 | R9 | RF-019 · CAL-004 | REC (computadora) | Dejar la página 15 min sin tocar nada. | Vuelve al inicio con el aviso de cierre por inactividad. | Esperado | [R9](R9.png) | Tras 15 min sin actividad regresa al inicio con el aviso de cierre por inactividad. |
 | R10 | RF-019 · CAL-004 | Usuario de prueba | Contraseña equivocada 3 veces seguidas. | A la tercera avisa que se bloqueó 15 minutos. | Esperado | [R10](R10.png) | Aviso de demasiados intentos: espere 15 minutos. |
-| R11 | RF-001 · CAL-006 | REC (celular) | Repetir R3 en el celular. | Se guarda y no hay desplazamiento a los lados. | Esperado | [R11](R11.png) | La captura es de la Entrega 1 (ORD-1003, registrada el 28 de noviembre desde el celular). Repetir en la versión final. |
+| R11 | RF-001 · CAL-006 | REC (celular) | Repetir R3 en el celular. | Se guarda y no hay desplazamiento a los lados. | Esperado | [R11](R11.png) | Se recibe correctamente, no hay desplazamiento a los lados |
 
 ---
 
