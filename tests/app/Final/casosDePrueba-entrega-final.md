@@ -76,7 +76,7 @@ sección en la versión final.
 | A2 | RF-008 · PER-006 | M1 (celular) | Abrir por dirección una orden de M2. | Responde como si no existiera (ERR-001). | Esperado | [A2](A2.png) | Al abrir ORD-1011, asignada a otro mecánico, aparece «Acceso no autorizado» (ERR-001). |
 | A3 | CAL-006 · RES-001 | PRO (celular) | Abrir los menús: barra inferior (Reparaciones, Pendientes, Inventario) y «Más». | Todo accesible desde el celular. | Esperado | [A3_1](A3_1.png)<br>[A3_2](A3_2.png) | Se ve «Reparaciones» con la barra inferior y el menú «Más» (Servicios, Personal, Estadísticas, Usuarios y Auditoría). |
 | A4 | RF-004 · CAL-006 | PRO (celular) | Autorizar un precio y recorrer una orden completa desde el celular. | Se puede hacer sin usar la computadora. | Esperado | [A4](A4.png) | ORD-1012 en «En reparación», vista desde el celular. La captura no muestra la autorización del precio ni el recorrido completo. |
-| A5 | RF-019 · CAL-004 | Cualquiera (celular) | Dejar la sesión abierta más de 15 min sin tocar. | **No** se cierra (en Android dura 7 días; no se puede esperar el plazo completo). | | | |
+| A5 | RF-019 · CAL-004 | Cualquiera (celular) | Dejar la sesión abierta más de 15 min sin tocar. | **No** se cierra (en Android dura 7 días; no se puede esperar el plazo completo). | Esperado | [A5](A5.png) | El tiempo de espera es demasiado largo, no cierra sesion en el telefono|
 | A6 | CAL-006 | Cualquiera (celular de 360 px o la vista estrecha del navegador) | Recorrer las pantallas principales. | No hay desplazamiento lateral ni contenido cortado. | Esperado | [A6](A6.png) | La captura muestra Estadísticas en pantalla angosta. Sin capturas de las demás pantallas principales. |
 | A7 | RF-021 | Cualquiera (celular) | Cambiar el celular entre modo claro y oscuro. | La app sigue el modo y el logo se ve en ambos. | Esperado | [A7_ModoClaro](A7_ModoClaro.png)<br>[A7_ModoOscuro](A7_ModoOscuro.png) | ORD-1018 en modo claro y modo oscuro con el logo visible. |
 
@@ -96,10 +96,10 @@ Los de concurrencia necesitan **dos sesiones a la vez** (dos navegadores, o un n
 | N6 | RF-003 | REC | Presupuesto con 41 líneas. | Se rechaza (el máximo es 40). | Esperado | [N6](N6.png) | La aplicación responde «Use como máximo 40 líneas». |
 | N7 | RF-001 | REC | Teléfono de 9 y de 11 dígitos. | Se rechazan (deben ser 10). | Esperado | [N7_11D](N7_11D.png)<br>[N7_9D](N7_9D.png) | Con 9 y con 11 dígitos aparece «El teléfono debe tener 10 dígitos». |
 | N8 | RF-007 · RN-017 | REC | Buscar por marca; por 2 dígitos de teléfono; por nombre con y sin acento. | Marca no se ofrece; el teléfono pide al menos 3 dígitos; el nombre encuentra con y sin acento. | Esperado | [N8_2D](N8_2D.png)<br>[N8_Marca](N8_Marca.png)<br>[N8_NombreAcento](N8_NombreAcento.png) | Buscar por marca da «Sin resultados», un teléfono de 2 dígitos marca error y el nombre con acento encuentra la orden. Sin captura del nombre sin acento. |
-| N9 | RF-017 · RN-001 | REC, PRO | Intentar borrar un presupuesto aceptado y una orden con movimientos. | ERR-006; no se borra nada (PER-014). | | | |
+| N9 | RF-017 · RN-001 | REC, PRO | Intentar borrar un presupuesto aceptado y una orden con movimientos. | ERR-006; no se borra nada (PER-014). | Esperado | [N9](N9.png) | No permite borrar el presupuesto, ni borrar la orden |
 | N10 | RF-016, RF-020 · ERR-005 | REC | Entregar una orden con un pago «por comprobar». | Se bloquea con ERR-005. | Esperado | [N10_ERR-005](N10_ERR-005.png) | La entrega se bloquea con el aviso «Hay pagos por comprobar» (ERR-005). |
-| N11 | RF-015, RF-020 · ERR-007 | REC | Doble clic rápido en Guardar y en Pagar. | Un solo registro (ERR-007 en el repetido). | | | |
-| N12 | RF-017 · ERR-008 | REC | Cancelar una orden «Entregada». | ERR-008, no cambia. | | | |
+| N11 | RF-015, RF-020 · ERR-007 | REC | Doble clic rápido en Guardar y en Pagar. | Un solo registro (ERR-007 en el repetido). | Esperado | [N11](N11.png) | Marca que la operacion ya fue registrada |
+| N12 | RF-017 · ERR-008 | REC | Cancelar una orden «Entregada». | ERR-008, no cambia. | Esperado | [N12](N12.png) | Muestra ERR-08, el estado "Entregada" no cambia |
 
 ---
 
@@ -111,7 +111,7 @@ Los de concurrencia necesitan **dos sesiones a la vez** (dos navegadores, o un n
 | 2. E1…E6 | 6 | 0 | 0 |
 | 3. R1…R11 | 11 | 0 | 0 |
 | 4. A1…A7 | 6 | 0 | 1 |
-| 5. N1…N12 | 9 | 0 | 3 |
+| 5. N1…N12 | 12 | 0 | 0 |
 
 Defectos críticos encontrados (los que impiden recibir, cobrar o entregar): Ninguno
 
