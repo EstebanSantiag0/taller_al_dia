@@ -109,7 +109,7 @@ Los de concurrencia necesitan **dos sesiones a la vez** (dos navegadores, o un n
 | 1. CP-001…024 | 24 | 0 | 0 |
 | 2. E1…E6 | 6 | 0 | 0 |
 | 3. R1…R11 | 11 | 0 | 0 |
-| 4. A1…A7 | 6 | 0 | 1 |
+| 4. A1…A7 | 7 | 0 | 0 |
 | 5. N1…N12 | 12 | 0 | 0 |
 
 Defectos críticos encontrados (los que impiden recibir, cobrar o entregar): Ninguno
