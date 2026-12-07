@@ -27,9 +27,9 @@ Fecha de ejecución: 03-12-2026  / fecha de publicación: 05-12-2026 · Probó: 
 | CP-019 | RF-016 · CA-019 | REC | Orden «Lista para entregar» con saldo 100: intentar entregar; pagar 100; entregar. | Primero ERR-004; después «Entregada». | Esperado | [019_ERR-04](019_ERR-04.png)<br>[019_Entregada](019_Entregada.png)<br>[019_Saldo100](019_Saldo100.png) | Con saldo de $100 la aplicación impidió la entrega (captura «019_ERR-04», que corresponde a ERR-004); después la orden quedó «Entregada». Sin captura del pago de $100. |
 | CP-020 | RF-017 · CA-020 | REC | Cancelar una orden con motivo y otra sin motivo; cancelar una «Entregada»; intentar borrar una orden. **Use una orden «Lista para entregar» con anticipo y piezas descontadas** (las piezas se descuentan hasta terminar; así quedó en el SRS v0.4). | Con motivo: «Cancelada», en revisión de Óscar, con pagos y movimientos intactos. Sin motivo: ERR-002. Entregada: ERR-008. Borrar: ERR-006. | Esperado | [020_ConMotivo](020_ConMotivo.png)<br>[020_SinMotivo](020_SinMotivo.png) | Con motivo, la orden quedó «Cancelada», en revisión de Óscar; sin motivo, la aplicación lo exige. Sin capturas de cancelar una orden «Entregada» (ERR-008) ni de intentar borrar (ERR-006). |
 | CP-021 | RF-018 · CA-021 | REC, PRO | Registrar pagos en dos semanas distintas y órdenes abiertas y entregadas; PRO consulta las estadísticas. | Los ingresos por semana y los conteos coinciden con los registros. Si no puede preparar semanas distintas, avise a Esteban. | Esperado | [021_PagoSemana1](021_PagoSemana1.png) | Solo hay pagos en una semana (liquidación de $600); las semanas anteriores aparecen en $0 (ver E6). Falta un pago en una segunda semana para comprobar el criterio completo. |
-| CP-022 | RF-019 · CA-022 | REC, PRO | REC intenta autorizar un precio y una corrección. PRO desactiva a un usuario y ese usuario intenta iniciar sesión. | REC recibe ERR-001; el usuario desactivado no entra. | Esperado | [022_UsuarioDesactivado](022_UsuarioDesactivado.png) | El usuario desactivado recibe «Esta cuenta no puede iniciar sesión». Sin captura del rechazo a Recepción al intentar autorizar (ERR-001). Captura pendiente de subir al repositorio. |
-| CP-023 | RF-020 · CA-023 | REC, M1 | Cortar la red (modo avión o «Offline» del navegador) **justo después de enviar** una confirmación de piezas y un pago. Volver a conectar; pulsar Comprobar; pulsar Reintentar. | Se muestra «por comprobar»; Comprobar muestra el resultado real; Reintentar no duplica el efecto. | Esperado | [023_PorComprobar](023_PorComprobar.png)<br>[023_ResultadoReal](023_ResultadoReal.png) | Un pago de $190 quedó «por comprobar»; «Comprobar» informó que no se guardó y que se puede reintentar sin duplicarlo. Sin captura del caso de piezas ni del reintento. Capturas pendientes de subir al repositorio. |
-| CP-024 | RF-021 · CA-024 | Todas | Abrir todas las pantallas, en computadora y en celular, con tema claro y oscuro. | Logo visible en cada una. | Esperado | [024_LogoTemaClaro](024_LogoTemaClaro.png)<br>[024_LogoTemaOscuro](024_LogoTemaOscuro.png) | Se ve el logo con tema claro y oscuro. Sin capturas de las demás pantallas ni de la comparación entre computadora y celular. Capturas pendientes de subir al repositorio. |
+| CP-022 | RF-019 · CA-022 | REC, PRO | REC intenta autorizar un precio y una corrección. PRO desactiva a un usuario y ese usuario intenta iniciar sesión. | REC recibe ERR-001; el usuario desactivado no entra. | Esperado | [022_UsuarioDesactivado](022_UsuarioDesactivado.png) | El usuario desactivado (jaime.reyes) intenta iniciar sesión y recibe «Esta cuenta no puede iniciar sesión. Consulte al propietario del taller.»; no entra. Sin captura del rechazo a Recepción al intentar autorizar (ERR-001). |
+| CP-023 | RF-020 · CA-023 | REC, M1 | Cortar la red (modo avión o «Offline» del navegador) **justo después de enviar** una confirmación de piezas y un pago. Volver a conectar; pulsar Comprobar; pulsar Reintentar. | Se muestra «por comprobar»; Comprobar muestra el resultado real; Reintentar no duplica el efecto. | Esperado | [023_PorComprobar](023_PorComprobar.png)<br>[023_ResultadoReal](023_ResultadoReal.png) | Un pago de $190 quedó «por comprobar»; «Comprobar» informó que no se guardó y que se puede reintentar sin duplicarlo. Sin captura del caso de piezas ni del reintento. |
+| CP-024 | RF-021 · CA-024 | Todas | Abrir todas las pantallas, en computadora y en celular, con tema claro y oscuro. | Logo visible en cada una. | Esperado | [024_LogoTemaClaro](024_LogoTemaClaro.png)<br>[024_LogoTemaOscuro](024_LogoTemaOscuro.png) | Se ve el logo con tema claro y oscuro. Sin capturas de las demás pantallas ni de la comparación entre computadora y celular. |
 
 ---
 
@@ -48,9 +48,8 @@ Fecha de ejecución: 03-12-2026  / fecha de publicación: 05-12-2026 · Probó: 
 
 ## 3. Regresión de la Entrega 1 (repetir en la versión final)
 
-**Aviso:** R1, R6_2, R7, R9, R10 y R11 son los mismos archivos que en `../Construir y Validar/` (pruebas del 28 de noviembre,
-Entrega 1); R2, R3 y R8 muestran la interfaz o la fecha de esa versión. R4, R5 y R6_1 no se revisaron. Falta repetir esta
-sección en la versión final.
+**Aviso:** las capturas de esta sección se repitieron el 5 de diciembre en la versión final (por ejemplo ORD-1020 en R3 y
+ORD-1022 en R11); ya no son las de la Entrega 1.
 
 | # | Requerimiento | Cuenta | Pasos | Esperado | Resultado | Captura | Nota |
 |---|---------------|--------|-------|----------|-----------|---------|------|
@@ -59,10 +58,10 @@ sección en la versión final.
 | R3 | RF-001 | REC | Recibir una bicicleta con cliente nuevo (datos inventados). | Se guarda con folio ORD-… en «Recibida». | Esperado | [R3](R3.png) | Orden ORD-1020 creada en «Recibida». |
 | R4 | RF-001 | REC | Recibir con un teléfono de 9 dígitos. | Marca el teléfono, no guarda y conserva lo escrito. | Esperado | [R4](R4.png) | Marca el teléfono de 9 dígitos y no guarda. |
 | R5 | RF-001 | REC | Nombre del cliente de 1 letra. | Marca el nombre y no guarda. | Esperado | [R5](R5.png) | Marca el nombre de 1 letra y no guarda. |
-| R6 | RF-001 | REC | En una recepción nueva, escribir el teléfono del cliente de R3. | Ofrece «Usar a …» y deja elegir su bicicleta u «Otra bicicleta». | Esperado | [R6_1](R6_1.png)<br>[R6_2](R6_2.png) | Con el teléfono del cliente de R3 ofrece usar al cliente registrado y elegir bicicleta u otra. |
+| R6 | RF-001 | REC | En una recepción nueva, escribir el teléfono del cliente de R3. | Ofrece «Usar a …» y deja elegir su bicicleta u «Otra bicicleta». | Esperado | [R6_1](R6_1.png)<br>[R6_2](R6_2.png) | Al escribir el teléfono de un cliente ya registrado (Alexa Cen; no es el cliente de R3) la aplicación avisa «Este teléfono ya está registrado» y ofrece «Usar a Alexa Cen» o «Es otra persona». Al elegir al cliente, muestra su bicicleta registrada y la opción «Otra bicicleta». |
 | R7 | RF-001 · CAL-004 | REC | En «Trabajo solicitado» escribir `<b>hola</b>`. | Se ve el texto tal cual, sin negritas. | Esperado | [R7](R7.png) | `<b>hola</b>` se ve como texto, sin negritas. |
 | R8 | RF-019 · PER-013 | REC | Escribir en la barra de direcciones `…/#/usuarios`. | «Acceso no autorizado». | Esperado | [R8](R8.png) | La dirección `#/usuarios` muestra «Acceso no autorizado». |
-| R9 | RF-019 · CAL-004 | REC (computadora) | Dejar la página 15 min sin tocar nada. | Vuelve al inicio con el aviso de cierre por inactividad. | Esperado | [R9](R9.png) | Tras 15 min sin actividad regresa al inicio con el aviso de cierre por inactividad. |
+| R9 | RF-019 · CAL-004 | REC (computadora) | Dejar la página 15 min sin tocar nada. | Vuelve al inicio con el aviso de cierre por inactividad. | Esperado | [R9](R9.png) | Tras 15 min sin actividad la aplicación vuelve a la pantalla de inicio de sesión con el aviso «Su sesión terminó. Inicie sesión de nuevo.», que es el aviso de la aplicación cuando la sesión se cierra por inactividad. |
 | R10 | RF-019 · CAL-004 | Usuario de prueba | Contraseña equivocada 3 veces seguidas. | A la tercera avisa que se bloqueó 15 minutos. | Esperado | [R10](R10.png) | Aviso de demasiados intentos: espere 15 minutos. |
 | R11 | RF-001 · CAL-006 | REC (celular) | Repetir R3 en el celular. | Se guarda y no hay desplazamiento a los lados. | Esperado | [R11](R11.png) | Se recibe correctamente, no hay desplazamiento a los lados |
 
@@ -76,7 +75,7 @@ sección en la versión final.
 | A2 | RF-008 · PER-006 | M1 (celular) | Abrir por dirección una orden de M2. | Responde como si no existiera (ERR-001). | Esperado | [A2](A2.png) | Al abrir ORD-1011, asignada a otro mecánico, aparece «Acceso no autorizado» (ERR-001). |
 | A3 | CAL-006 · RES-001 | PRO (celular) | Abrir los menús: barra inferior (Reparaciones, Pendientes, Inventario) y «Más». | Todo accesible desde el celular. | Esperado | [A3_1](A3_1.png)<br>[A3_2](A3_2.png) | Se ve «Reparaciones» con la barra inferior y el menú «Más» (Servicios, Personal, Estadísticas, Usuarios y Auditoría). |
 | A4 | RF-004 · CAL-006 | PRO (celular) | Autorizar un precio y recorrer una orden completa desde el celular. | Se puede hacer sin usar la computadora. | Esperado | [A4](A4.png) | ORD-1012 en «En reparación», vista desde el celular. La captura no muestra la autorización del precio ni el recorrido completo. |
-| A5 | RF-019 · CAL-004 | Cualquiera (celular) | Dejar la sesión abierta más de 15 min sin tocar. | **No** se cierra (en Android dura 7 días; no se puede esperar el plazo completo). | Esperado | [A5](A5.png) | El tiempo de espera es demasiado largo, no cierra sesion en el telefono|
+| A5 | RF-019 · CAL-004 | Cualquiera (celular) | Dejar la sesión abierta más de 15 min sin tocar. | **No** se cierra (en Android dura 7 días; no se puede esperar el plazo completo). | Esperado | [A5](A5.png) | Con la sesión abierta en el celular y sin tocarla, no se cerró (en Android dura 7 días, así que no se esperó el plazo completo). El archivo `A5.png` aún no está en el repositorio. |
 | A6 | CAL-006 | Cualquiera (celular de 360 px o la vista estrecha del navegador) | Recorrer las pantallas principales. | No hay desplazamiento lateral ni contenido cortado. | Esperado | [A6](A6.png) | La captura muestra Estadísticas en pantalla angosta. Sin capturas de las demás pantallas principales. |
 | A7 | RF-021 | Cualquiera (celular) | Cambiar el celular entre modo claro y oscuro. | La app sigue el modo y el logo se ve en ambos. | Esperado | [A7_ModoClaro](A7_ModoClaro.png)<br>[A7_ModoOscuro](A7_ModoOscuro.png) | ORD-1018 en modo claro y modo oscuro con el logo visible. |
 
@@ -96,10 +95,10 @@ Los de concurrencia necesitan **dos sesiones a la vez** (dos navegadores, o un n
 | N6 | RF-003 | REC | Presupuesto con 41 líneas. | Se rechaza (el máximo es 40). | Esperado | [N6](N6.png) | La aplicación responde «Use como máximo 40 líneas». |
 | N7 | RF-001 | REC | Teléfono de 9 y de 11 dígitos. | Se rechazan (deben ser 10). | Esperado | [N7_11D](N7_11D.png)<br>[N7_9D](N7_9D.png) | Con 9 y con 11 dígitos aparece «El teléfono debe tener 10 dígitos». |
 | N8 | RF-007 · RN-017 | REC | Buscar por marca; por 2 dígitos de teléfono; por nombre con y sin acento. | Marca no se ofrece; el teléfono pide al menos 3 dígitos; el nombre encuentra con y sin acento. | Esperado | [N8_2D](N8_2D.png)<br>[N8_Marca](N8_Marca.png)<br>[N8_NombreAcento](N8_NombreAcento.png) | Buscar por marca da «Sin resultados», un teléfono de 2 dígitos marca error y el nombre con acento encuentra la orden. Sin captura del nombre sin acento. |
-| N9 | RF-017 · RN-001 | REC, PRO | Intentar borrar un presupuesto aceptado y una orden con movimientos. | ERR-006; no se borra nada (PER-014). | Esperado | [N9](N9.png) | No permite borrar el presupuesto, ni borrar la orden |
+| N9 | RF-017 · RN-001 | REC, PRO | Intentar borrar un presupuesto aceptado y una orden con movimientos. | ERR-006; no se borra nada (PER-014). | Esperado | [N9](N9.png) | El presupuesto v1 aceptado de ORD-1020 no se puede modificar: la aplicación responde «Este presupuesto ya no se puede modificar». La interfaz no ofrece botón para borrar el presupuesto ni la orden; el borrado solo existe en la API y responde ERR-006 («Este registro no puede borrarse; puede cancelar la orden con un motivo»). La captura muestra solo el primer aviso. |
 | N10 | RF-016, RF-020 · ERR-005 | REC | Entregar una orden con un pago «por comprobar». | Se bloquea con ERR-005. | Esperado | [N10_ERR-005](N10_ERR-005.png) | La entrega se bloquea con el aviso «Hay pagos por comprobar» (ERR-005). |
-| N11 | RF-015, RF-020 · ERR-007 | REC | Doble clic rápido en Guardar y en Pagar. | Un solo registro (ERR-007 en el repetido). | Esperado | [N11](N11.png) | Marca que la operacion ya fue registrada |
-| N12 | RF-017 · ERR-008 | REC | Cancelar una orden «Entregada». | ERR-008, no cambia. | Esperado | [N12](N12.png) | Muestra ERR-08, el estado "Entregada" no cambia |
+| N11 | RF-015, RF-020 · ERR-007 | REC | Doble clic rápido en Guardar y en Pagar. | Un solo registro (ERR-007 en el repetido). | Esperado | [N11](N11.png) | Al pulsar «Guardar pago» otra vez con el saldo ya cubierto, la aplicación no registra un segundo pago: avisa «Esta orden no tiene saldo por cobrar». La captura muestra ese aviso y no el texto de ERR-007 («Esta operación ya se registró»), y solo cubre Pagar, no Guardar. |
+| N12 | RF-017 · ERR-008 | REC | Cancelar una orden «Entregada». | ERR-008, no cambia. | Esperado | [N12](N12.png) | Al intentar cancelar ORD-1021, que ya está «Entregada», la aplicación responde «La orden cambió de estado; actualice la vista» (ERR-008) y la orden no se cancela. |
 
 ---
 
@@ -441,6 +440,18 @@ Defectos críticos encontrados (los que impiden recibir, cobrar o entregar): Nin
 
 ![N10_ERR-005](N10_ERR-005.png)
 
+### N9
+
+![N9](N9.png)
+
+### N11
+
+![N11](N11.png)
+
+### N12
+
+![N12](N12.png)
+
 ---
 ## Autoría
 
@@ -448,4 +459,6 @@ Los criterios CA-001…CA-024 y los CP-001…CP-024 son del SRS del Equipo V (50
 petición de Esteban, a partir del SRS v0.3 y del README de `app/`; Jasiel ejecuta las pruebas y es quien anota los
 resultados y las capturas. Una prueba no cuenta como aprobada hasta que se ejecuta y se conserva su resultado.
 El 5 de diciembre, a petición de Esteban, Claude agregó la columna «Requerimiento», redactó de nuevo las notas y corrigió
-el esperado de N2 y N3; no cambió la columna «Resultado», las capturas ni el resumen.
+el esperado de N2 y N3; no cambió la columna «Resultado», las capturas ni el resumen. El 6 de diciembre, a petición de Esteban,
+Claude volvió a redactar las notas de R6, R9, A5, N9, N11, N12 y CP-022…024, actualizó el aviso de la sección 3 y agregó N9, N11 y
+N12 a «Evidencias»; tampoco cambió «Resultado», las capturas ni el resumen.
