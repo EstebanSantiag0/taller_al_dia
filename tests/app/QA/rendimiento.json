@@ -1,0 +1,115 @@
+{
+  "inicio": "2026-12-08T07:04:00.282Z",
+  "cliente": "v24.22.3",
+  "plataforma": "linux",
+  "cpu": "Intel(R) Core(TM) Ultra 7 155H",
+  "nucleos_logicos_visibles": 22,
+  "memoria_host_gib": 15.1,
+  "duracion_objetivo_ms": 10000,
+  "pausa_por_vu_ms": 100,
+  "escenarios": [
+    {
+      "vu": 5,
+      "segundos": 10.01,
+      "solicitudes": 471,
+      "rutas": {
+        "sesion": 235,
+        "ordenes": 236
+      },
+      "p50_ms": 5.95,
+      "p95_ms": 9.65,
+      "p99_ms": 17.27,
+      "rps": 47.06,
+      "errores": 0,
+      "errores_pct": 0,
+      "fallos": {},
+      "cpu_app_pct_un_nucleo": 5.5,
+      "rss_app_max_mib": 191.53,
+      "interrupcion": ""
+    },
+    {
+      "vu": 10,
+      "segundos": 10.01,
+      "solicitudes": 947,
+      "rutas": {
+        "sesion": 472,
+        "ordenes": 475
+      },
+      "p50_ms": 6.19,
+      "p95_ms": 10.59,
+      "p99_ms": 11.22,
+      "rps": 94.61,
+      "errores": 0,
+      "errores_pct": 0,
+      "fallos": {},
+      "cpu_app_pct_un_nucleo": 6.19,
+      "rss_app_max_mib": 193.14,
+      "interrupcion": ""
+    },
+    {
+      "vu": 20,
+      "segundos": 10.01,
+      "solicitudes": 1906,
+      "rutas": {
+        "sesion": 954,
+        "ordenes": 952
+      },
+      "p50_ms": 5.45,
+      "p95_ms": 9.96,
+      "p99_ms": 11.46,
+      "rps": 190.48,
+      "errores": 0,
+      "errores_pct": 0,
+      "fallos": {},
+      "cpu_app_pct_un_nucleo": 10.29,
+      "rss_app_max_mib": 193.93,
+      "interrupcion": ""
+    },
+    {
+      "vu": 50,
+      "segundos": 10.01,
+      "solicitudes": 4729,
+      "rutas": {
+        "sesion": 2365,
+        "ordenes": 2364
+      },
+      "p50_ms": 5.54,
+      "p95_ms": 11.25,
+      "p99_ms": 20.51,
+      "rps": 472.46,
+      "errores": 0,
+      "errores_pct": 0,
+      "fallos": {},
+      "cpu_app_pct_un_nucleo": 21.68,
+      "rss_app_max_mib": 199.31,
+      "interrupcion": ""
+    },
+    {
+      "vu": 100,
+      "segundos": 10.01,
+      "solicitudes": 9493,
+      "rutas": {
+        "sesion": 4743,
+        "ordenes": 4750
+      },
+      "p50_ms": 5.02,
+      "p95_ms": 12.32,
+      "p99_ms": 22.28,
+      "rps": 948.68,
+      "errores": 0,
+      "errores_pct": 0,
+      "fallos": {},
+      "cpu_app_pct_un_nucleo": 34.98,
+      "rss_app_max_mib": 209.32,
+      "interrupcion": ""
+    }
+  ],
+  "ordenes_visibles_por_rol": [
+    2,
+    2,
+    0,
+    0,
+    0
+  ],
+  "fallos_cierre": 0
+}
