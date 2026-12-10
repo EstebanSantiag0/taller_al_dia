@@ -1,7 +1,15 @@
-# Taller al Día · Evaluación automatizada local
+# Taller al Día · Evaluación funcional y de usabilidad
 10 de diciembre de 2026 · Base Git 35df4cb · Entrega 2
 
-**Dos órdenes entregadas y verificadas después de recargar.** P1 y P2 son perfiles sintéticos con comprensión hipotética de 9/10 y 8/10. Ambos ejecutan el mismo guion. Las cifras son supuestos que no alteran el programa ni representan calificaciones obtenidas. No hubo participantes, testimonios ni medición de ayuda o comprensión. Sigue pendiente evaluar la meta humana de 9 de 10 tareas sin ayuda.
+Las órdenes ORD-1001 y ORD-1002 conservaron el estado «Entregada» y un saldo de $0 MXN después de recargar la página.
+
+## Metodología
+
+Se ejecutaron dos recorridos automatizados con Playwright 1.62.1 y Chromium 151 en una instalación local. P1 y P2 identifican escenarios de prueba sin participantes humanos. Los valores de comprensión de 9/10 y 8/10 son supuestos iniciales. No afectaron el guion ni se midieron durante la prueba.
+
+Se usaron sesiones independientes para Recepción, Propietario y Mecánico. Las dos primeras utilizaron una vista de escritorio de 1366 × 900 píxeles. Para la reparación se emuló un Pixel 5 con Android en una vista de 393 × 727 píxeles CSS, sin teléfono físico. P2 comenzó desde «Recibir otra bicicleta».
+
+Los tiempos miden la ejecución del guion. Incluyen las acciones en pantalla, las esperas, las recargas, las verificaciones de datos y la captura del diálogo móvil. Se excluyeron la preparación, el inicio de sesión y la captura posterior a cada paso.
 
 ## Hoja de resultados
 Cada tiempo en milisegundos enlaza a la captura de ese paso. Todos los pasos pasaron sus comprobaciones. La asignación es una intervención separada del propietario.
@@ -17,8 +25,7 @@ Cada tiempo en milisegundos enlaza a la captura de ese paso. Todos los pasos pas
 
 [Mediciones y registros](evidencia/mediciones.json) · Confirmación móvil de pieza [P1](evidencia/P1-pieza.png) y [P2](evidencia/P2-pieza.png).
 
-## Alcance y errores
-Playwright 1.62.1 y Chromium 151 en escritorio de 1366 × 900 y perfil Android Pixel 5 emulado de 393 × 727 píxeles CSS. Sin teléfono físico. Tres sesiones independientes. El cronómetro monotónico incluye acciones de interfaz, esperas, recargas, verificaciones de datos y la captura del diálogo móvil. Excluye preparación, acceso y captura posterior a cada paso. P2 comienza desde «Recibir otra bicicleta». Estos tiempos no predicen los de una persona.
+## Incidencias
 
 En la primera corrida, bloquear las fuentes externas dejó iconos como texto. Las 14 capturas y tiempos publicados aquí corresponden íntegramente a la segunda ejecución, con base nueva y acceso externo limitado a los dominios de fuentes de Google. Se registraron tres GET /api/sesion con HTTP 401, uno por contexto antes de iniciar sesión, según el flujo de inicio de la aplicación. Sin otros errores HTTP, de red o excepciones de página registrados en esa ejecución.
 
@@ -45,4 +52,4 @@ Se revisó el PDF proporcionado por el equipo, 502_B_5.pdf, «Taller al Día · 
 
 - **Sección 2.3, pp. 4–5.** Los [informes de QA](../../app/QA/resumen-autoria.md) respaldan las cinco cuentas locales, 17 546 consultas sin errores, p95 de 9.65 ms y 12.32 ms con 5 y 100 usuarios virtuales, 35/35 casos de regresión y seis hallazgos de seguridad (uno alto, tres medios, dos bajos). El árbol de app/ coincide con cf7c56a. No se comprobó el despliegue en Render ni la reproducción posterior de cuatro hallazgos atribuida a Claude.
 - **Sección 7.1, p. 23.** La atribución a Yamirt de la campaña local del 8 de diciembre con apoyo de Codex coincide con el resumen de autoría. Figma y la revisión de usabilidad se atribuyen a la entrega anterior. El repositorio conserva el informe y seis capturas de esa revisión. La autoría en Figma y la declaración personal de cada firmante requieren su propia confirmación.
-- **Sección 5, pendiente 11.** CAL-003 sigue pendiente. El recorrido sintético del 10 de diciembre es evidencia automatizada adicional y no mide desempeño humano.
+- **Sección 5, pendiente 11.** Queda pendiente evaluar CAL-003 con dos personas y comprobar si completan al menos 9 de las 10 tareas sin ayuda.
