@@ -4,8 +4,8 @@ Sistema de gestión del taller de bicicletas de Óscar Ramírez: **recibir → p
 con cuentas por rol (Recepción, Mecánico y Propietario).
 
 **Publicada en** <https://taller-al-dia-1.onrender.com> (plan gratuito: la primera carga puede tardar cerca de un minuto).
-**Hasta que se publique la Entrega 2, la dirección muestra la Entrega 1** (ver «Actualizar»: antes del push hay que
-preparar la base).
+**La dirección muestra la Entrega final (RF-001 a RF-021)**: el código de `app/` publicado es el del commit `cf7c56a`
+(1 dic 2026) y el `app.js` de Render coincide con el del repositorio (comprobado el 6 dic 2026).
 
 ## Qué hace
 
@@ -71,7 +71,8 @@ npm test                  # servicio: 85 pruebas, incluye CA-001 a CA-023
 npm run prueba-navegador  # 32 pasos en computadora y celular, incluye CP-023 y CA-024
 ```
 
-Resultado al 1 dic 2026: **85 de 85** pruebas del servicio y **32 de 32** pasos en navegador pasan. Son pruebas
+Resultado al 1 dic 2026, repetido el 6 dic 2026 sobre `cf7c56a`: **85 de 85** pruebas del servicio y **32 de 32** pasos en
+navegador pasan. Son pruebas
 automáticas escritas por Claude; las pruebas de aceptación con el equipo y con Óscar se registran aparte.
 
 `npm run prueba-navegador` simula la pérdida de una respuesta: el servicio guarda el pago, pero el navegador no recibe
@@ -132,7 +133,7 @@ Supabase gratuito pausa el proyecto tras una semana sin actividad; se reactiva d
 
 > **Probado el 26 nov 2026 contra Supabase** (plan gratuito, Session pooler): `preparar-bd` creó las tablas con la
 > conexión cifrada y el certificado verificado. El mismo día se publicó en Render y se comprobó, sin iniciar sesión,
-> que responde, consulta la base y exige sesión. La Entrega 2 todavía no se ha aplicado a Supabase ni publicado.
+> que responde, consulta la base y exige sesión. La Entrega 2 se aplicó a Supabase y se publicó el 1 dic 2026.
 
 ## Seguridad
 
@@ -155,7 +156,7 @@ Supabase gratuito pausa el proyecto tras una semana sin actividad; se reactiva d
 | Propia cuenta | Nadie puede desactivar su propia cuenta; así siempre queda un propietario activo. Supuesto por validar. |
 | Duración de la sesión (PEN-005) | 15 minutos sin actividad en computadora y 7 días en celular Android (M15-4). Cómo se reconoce cada equipo: decisión del líder (27 nov). |
 | Intentos de inicio de sesión | **3 seguidos** y luego bloqueo de **15 minutos**, confirmados por Óscar (M15-3). |
-| **Precio de las refacciones (CAM-004)** | El SRS no daba precio a las piezas del inventario. Decisión del líder (1 dic 2026): cada variante tiene un **precio de venta** que el presupuesto propone; si Recepción lo cambia, queda por autorizar como la mano de obra. **Falta avisarle a Óscar** (M18) e incorporarlo al SRS (DAT-007). |
+| **Precio de las refacciones (CAM-004)** | El SRS no daba precio a las piezas del inventario. Decisión del líder (1 dic 2026): cada variante tiene un **precio de venta** que el presupuesto propone; si Recepción lo cambia, queda por autorizar como la mano de obra. Está en el SRS v0.4 (DAT-007) y Óscar lo confirmó el 7 dic 2026 (M19). |
 | **Piezas que confirma el mecánico** | Vienen marcadas las del presupuesto aceptado y puede agregar otras del inventario («registra lo que realmente utilizó», M3-7). Decisión del líder (1 dic 2026). Lo que se cobra sigue siendo lo del presupuesto. |
 | Sin existencia al terminar | No se descuenta nada, la orden pasa a Esperando refacción con lo que falta y el mecánico ve el aviso; al llegar la pieza vuelve a En reparación. |
 | CA-020 | El SRS espera «En reparación» tras anticipo y piezas, pero las piezas solo se descuentan al terminar (Lista para entregar). La prueba usa una orden Lista para entregar; el resto del criterio se cumple igual. **Corregir el texto de CA-020 en el SRS.** |
