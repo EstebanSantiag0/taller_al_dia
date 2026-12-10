@@ -1,0 +1,140 @@
+{
+  "inicio": "2026-12-10T16:43:13.211Z",
+  "perfiles": {
+    "P1": 9,
+    "P2": 8
+  },
+  "pasos": [
+    {
+      "id": "P1",
+      "tarea": "registro",
+      "estado": "verificado",
+      "ms": 309,
+      "folio": "ORD-1001"
+    },
+    {
+      "id": "P1",
+      "tarea": "presupuesto",
+      "estado": "verificado",
+      "ms": 497,
+      "folio": "ORD-1001"
+    },
+    {
+      "id": "P1",
+      "tarea": "asignacion",
+      "estado": "verificado",
+      "ms": 808,
+      "folio": "ORD-1001"
+    },
+    {
+      "id": "P1",
+      "tarea": "reparacion",
+      "estado": "verificado",
+      "ms": 668,
+      "folio": "ORD-1001"
+    },
+    {
+      "id": "P1",
+      "tarea": "cobro",
+      "estado": "verificado",
+      "ms": 395,
+      "folio": "ORD-1001"
+    },
+    {
+      "id": "P1",
+      "tarea": "entrega",
+      "estado": "verificado",
+      "ms": 442,
+      "folio": "ORD-1001"
+    },
+    {
+      "id": "P2",
+      "tarea": "registro",
+      "estado": "verificado",
+      "ms": 325,
+      "folio": "ORD-1002"
+    },
+    {
+      "id": "P2",
+      "tarea": "presupuesto",
+      "estado": "verificado",
+      "ms": 468,
+      "folio": "ORD-1002"
+    },
+    {
+      "id": "P2",
+      "tarea": "asignacion",
+      "estado": "verificado",
+      "ms": 1192,
+      "folio": "ORD-1002"
+    },
+    {
+      "id": "P2",
+      "tarea": "reparacion",
+      "estado": "verificado",
+      "ms": 641,
+      "folio": "ORD-1002"
+    },
+    {
+      "id": "P2",
+      "tarea": "cobro",
+      "estado": "verificado",
+      "ms": 395,
+      "folio": "ORD-1002"
+    },
+    {
+      "id": "P2",
+      "tarea": "entrega",
+      "estado": "verificado",
+      "ms": 629,
+      "folio": "ORD-1002"
+    }
+  ],
+  "errores": [
+    [
+      "GET",
+      "/api/sesion",
+      401
+    ],
+    [
+      "GET",
+      "/api/sesion",
+      401
+    ],
+    [
+      "GET",
+      "/api/sesion",
+      401
+    ]
+  ],
+  "chromium": "151.0.7922.34",
+  "movil": {
+    "width": 393,
+    "height": 727
+  },
+  "registros": [
+    {
+      "folio": "ORD-1001",
+      "estado": "Entregada",
+      "monto": 400,
+      "metodo": "efectivo",
+      "cantidad": -1
+    },
+    {
+      "folio": "ORD-1002",
+      "estado": "Entregada",
+      "monto": 400,
+      "metodo": "efectivo",
+      "cantidad": -1
+    }
+  ],
+  "cliente": 2,
+  "bicicleta": 2,
+  "orden": 2,
+  "asignacion": 2,
+  "presupuesto": 2,
+  "pago": 2,
+  "movimiento": 3,
+  "bitacora": 14,
+  "auditoria": 17
+}
