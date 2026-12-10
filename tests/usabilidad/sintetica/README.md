@@ -39,5 +39,10 @@ node tests/usabilidad/sintetica/recorrido.cjs /tmp/taller-evaluacion-nueva
 
 El script crea PostgreSQL 17 en un puerto local aleatorio, genera credenciales efímeras y arranca la aplicación en 127.0.0.1. Los datos iniciales se crean por API. Las tareas se realizan por interfaz y se contrastan con API y SQL. Revisar el estado de cada paso y los errores del JSON junto con las imágenes.
 
-## Informe disponible
-[Reporte de Entrega 1](../../../Documents/Reporte_Taller_al_Dia.pdf), 30 de noviembre. La sección 2.3 (p. 15) ilustra la orden recibida con folio y el listado, coherente con el registro observado. El índice termina en 6.3 antes de Autoría. No contiene la sección 7 solicitada. En 6.3 (p. 37) se atribuyen a Yamirt la revisión de usabilidad, comparación con Figma, ocho pantallas y uso de ChatGPT Plus. El commit b275078 respalda el informe y seis capturas. No se verificaron de forma independiente la autoría en Figma ni las declaraciones personales. Falta el PDF actualizado para revisar las secciones solicitadas de esa entrega.
+## Revisión del informe final
+
+Se revisó el PDF proporcionado por el equipo, 502_B_5.pdf, «Taller al Día · 3. Entregar y demostrar», fechado el 10 de diciembre de 2026.
+
+- **Sección 2.3, pp. 4–5.** Los [informes de QA](../../app/QA/resumen-autoria.md) respaldan las cinco cuentas locales, 17 546 consultas sin errores, p95 de 9.65 ms y 12.32 ms con 5 y 100 usuarios virtuales, 35/35 casos de regresión y seis hallazgos de seguridad (uno alto, tres medios, dos bajos). El árbol de app/ coincide con cf7c56a. No se comprobó el despliegue en Render ni la reproducción posterior de cuatro hallazgos atribuida a Claude.
+- **Sección 7.1, p. 23.** La atribución a Yamirt de la campaña local del 8 de diciembre con apoyo de Codex coincide con el resumen de autoría. Figma y la revisión de usabilidad se atribuyen a la entrega anterior. El repositorio conserva el informe y seis capturas de esa revisión. La autoría en Figma y la declaración personal de cada firmante requieren su propia confirmación.
+- **Sección 5, pendiente 11.** CAL-003 sigue pendiente. El recorrido sintético del 10 de diciembre es evidencia automatizada adicional y no mide desempeño humano.
